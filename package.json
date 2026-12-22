@@ -1,0 +1,24 @@
+{
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "vite build",
+        "dev": "vite"
+    },
+    "devDependencies": {
+        "@tailwindcss/vite": "^4.3.5",
+        "laravel-vite-plugin": "^3.2.1",
+        "prettier": "^3.10.1",
+        "tailwindcss": "^4.3.0",
+        "vite": "^8.4.0"
+    },
+    "dependencies": {
+        "@laravel/passkeys": "^0.4.1",
+        "@xterm/addon-fit": "0.12.0-beta.336",
+        "@xterm/addon-search": "0.17.0-beta.334",
+        "@xterm/addon-web-links": "0.13.0-beta.334",
+        "@xterm/addon-webgl": "0.20.0-beta.333",
+        "@xterm/xterm": "6.1.0-beta.340",
+        "xterm-addon-search-bar": "^0.2.0"
+    }
+}
