@@ -24,7 +24,7 @@
                 type="button"
                 x-on:click="open({{ $index }})"
                 aria-label="{{ trans('admin/plugin.hub.screenshot', ['number' => $index + 1]) }}"
-                class="group relative shrink-0 snap-start overflow-hidden rounded-lg ring-1 ring-gray-950/10 transition hover:ring-2 hover:ring-primary-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:ring-white/10"
+                class="group relative shrink-0 snap-start overflow-hidden rounded-md ring-1 ring-gray-200 transition hover:ring-2 hover:ring-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-900 dark:ring-white/10 dark:hover:ring-gray-100 dark:focus-visible:ring-gray-100"
             >
                 <img
                     src="{{ $url }}"
@@ -47,7 +47,7 @@
             <img
                 x-bind:src="current !== null ? screenshots[current] : ''"
                 alt=""
-                class="max-h-full max-w-full rounded-lg object-contain shadow-2xl"
+                class="max-h-full max-w-full rounded-md object-contain shadow-lg"
             />
 
             <button type="button" x-on:click="close()" class="absolute end-4 top-4 rounded-full bg-white/10 p-2 text-white hover:bg-white/20" aria-label="{{ trans('filament::components/modal.actions.close.label') }}">

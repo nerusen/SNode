@@ -7,10 +7,10 @@
     <meta http-equiv="refresh" content="15">
     <title>SNode is updating</title>
     <style>
-        :root { color-scheme: light dark; --bg: #f4f4f5; --fg: #18181b; --muted: #71717a; --card: #ffffff; }
-        @media (prefers-color-scheme: dark) { :root { --bg: #09090b; --fg: #fafafa; --muted: #a1a1aa; --card: #18181b; } }
-        body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--bg); color: var(--fg); font-family: ui-sans-serif, system-ui, sans-serif; }
-        main { max-width: 28rem; margin: 1rem; padding: 2rem; border-radius: 0.75rem; background: var(--card); text-align: center; }
+        :root { color-scheme: light dark; --bg: #ffffff; --fg: #09090b; --muted: #71717a; --card: #ffffff; --border: #e4e4e7; }
+        @media (prefers-color-scheme: dark) { :root { --bg: #09090b; --fg: #fafafa; --muted: #a1a1aa; --card: #18181b; --border: #27272a; } }
+        body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--bg); color: var(--fg); font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
+        main { max-width: 28rem; margin: 1rem; padding: 2rem; border: 1px solid var(--border); border-radius: 4px; background: var(--card); text-align: center; }
         h1 { margin: 0 0 0.5rem; font-size: 1.25rem; }
         p { margin: 0; color: var(--muted); line-height: 1.5; }
     </style>

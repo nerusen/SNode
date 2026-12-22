@@ -22,7 +22,7 @@
     <div
         x-show="open && minimized"
         x-cloak
-        class="fixed bottom-4 end-4 z-50 flex items-center gap-3 rounded-lg bg-white px-4 py-3 shadow-xl dark:bg-gray-800"
+        class="fixed bottom-4 end-4 z-50 flex items-center gap-3 rounded-md bg-white px-4 py-3 shadow-lg ring-1 ring-gray-200 dark:bg-gray-900 dark:ring-white/10"
     >
         <span class="text-sm font-medium text-gray-950 dark:text-white">
             <span x-text="finishedCount"></span> / <span x-text="queue.length"></span>
@@ -31,7 +31,7 @@
         <button
             type="button"
             @click="minimized = false"
-            class="text-sm font-medium text-primary-600 dark:text-primary-400"
+            class="text-sm font-medium underline underline-offset-4 hover:text-muted-foreground"
         >
             {{ trans('server/file.actions.upload.restore') }}
         </button>
@@ -47,7 +47,7 @@
             role="dialog"
             :aria-modal="open && !minimized ? 'true' : null"
             aria-labelledby="file-upload-heading"
-            class="flex max-h-[50vh] w-full max-w-2xl flex-col overflow-hidden rounded-lg bg-white shadow-xl dark:bg-gray-800"
+            class="flex max-h-[50vh] w-full max-w-2xl flex-col overflow-hidden rounded-md bg-white shadow-lg ring-1 ring-gray-200 dark:bg-gray-900 dark:ring-white/10"
         >
             <div class="flex items-center justify-between gap-4 border-b border-gray-200 px-6 py-4 dark:border-gray-700">
                 <h3 id="file-upload-heading" class="text-lg font-semibold text-gray-950 dark:text-white">
@@ -65,7 +65,7 @@
                         type="button"
                         x-show="retryable.length && !confirming"
                         @click="retryFailed()"
-                        class="text-sm font-medium text-primary-600 dark:text-primary-400"
+                        class="text-sm font-medium underline underline-offset-4 hover:text-muted-foreground"
                         x-text="@js(trans('server/file.actions.upload.retry_failed')).replace(':count', retryable.length)"
                     ></button>
                     <button
@@ -102,7 +102,7 @@
                     <button
                         type="button"
                         @click="confirmLargeBatch()"
-                        class="rounded-lg bg-primary-600 px-3 py-2 text-sm font-medium text-white"
+                        class="rounded-md bg-gray-900 px-3 py-2 text-sm font-medium text-white dark:bg-gray-50 dark:text-gray-900"
                     >
                         {{ trans('server/file.actions.upload.upload_anyway') }}
                     </button>
@@ -157,7 +157,7 @@
                                         type="button"
                                         x-show="entry.status === 'error'"
                                         @click="retry(entry)"
-                                        class="text-sm font-medium text-primary-600 dark:text-primary-400"
+                                        class="text-sm font-medium underline underline-offset-4 hover:text-muted-foreground"
                                     >
                                         {{ trans('server/file.actions.upload.retry') }}
                                     </button>

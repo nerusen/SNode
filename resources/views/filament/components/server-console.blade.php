@@ -44,8 +44,8 @@
     </div>
 
     @if ($this->authorizeSendCommand())
-        <div class="flex items-center w-full border-top overflow-hidden dark:bg-gray-900"
-             style="border-bottom-right-radius: 10px; border-bottom-left-radius: 10px;">
+        <div class="flex items-center w-full border-t border-border overflow-hidden dark:bg-gray-900"
+             style="border-bottom-right-radius: 4px; border-bottom-left-radius: 4px;">
             <x-filament::icon
                 icon="tabler-chevrons-right"
             />

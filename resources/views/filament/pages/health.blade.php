@@ -2,7 +2,7 @@
     @if (count($checkResults?->storedCheckResults ?? []))
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-5">
             @foreach ($checkResults->storedCheckResults as $result)
-                <div class="flex items-start px-4 py-5 space-x-2 md:space-x-3 overflow-hidden shadow-lg rounded-xl bg-white dark:bg-gray-900 ring-1 ring-gray-950/5 dark:ring-white/10 sm:p-6">
+                <div class="flex items-start px-4 py-5 space-x-2 md:space-x-3 overflow-hidden rounded-md bg-white dark:bg-gray-900 ring-1 ring-gray-200 dark:ring-white/10 sm:p-6">
                     <div class="flex justify-center items-center rounded-full p-2 mr-2 {{ $this->backgroundColor($result->status) }}">
                         <x-filament::icon icon="{{ $this->icon($result->status) }}" class="h-6 w-6 {{ $this->iconColor($result->status) }}" />
                     </div>

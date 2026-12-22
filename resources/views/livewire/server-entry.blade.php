@@ -14,9 +14,9 @@
      x-on:click="{{ $component->redirectUrl() }}"
      x-on:auxclick.prevent="if ($event.button === 1) {{ $component->redirectUrl(true) }}">
 
-    <div class="absolute left-0 top-1 bottom-0 w-1 rounded-lg fi-color fi-color-{{ $server->condition->getColor() }} fi-bg-color-600" style="background-color: var(--bg);"> </div>
+    <div class="absolute start-0 inset-y-0 w-1 fi-color fi-color-{{ $server->condition->getColor() }} fi-bg-color-600" style="background-color: var(--bg);"> </div>
 
-    <div class="flex-1 dark:bg-gray-800 dark:text-white rounded-lg overflow-hidden p-3">
+    <div class="flex-1 rounded-sm border border-gray-200 bg-white p-3 dark:border-white/10 dark:bg-gray-900">
         @if($backgroundImage)
             <div style="
                 position: absolute;
@@ -47,7 +47,7 @@
             </h2>
             @if ($actiongroup->isVisible())
                 <div class="end-0">
-                    <div class="flex-1 dark:bg-gray-800 dark:text-white rounded-b-lg overflow-hidden p-1"
+                    <div class="flex-1 bg-white dark:bg-gray-900 rounded-b-sm overflow-hidden p-1"
                          x-on:click.stop>
                         {{ $actiongroup }}
                     </div>

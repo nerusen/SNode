@@ -53,7 +53,7 @@ class FilamentServiceProvider extends ServiceProvider
             'danger' => Color::Red,
             'gray' => Color::Zinc,
             'info' => Color::Sky,
-            'primary' => Color::Blue,
+            'primary' => Color::Zinc,
             'success' => Color::Green,
             'warning' => Color::Amber,
         ]);

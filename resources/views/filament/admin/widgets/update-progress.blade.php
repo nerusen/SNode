@@ -74,7 +74,7 @@
                                 <x-filament::icon icon="tabler-circle-check" class="h-4 w-4 text-success-500" />
                             </span>
                             <span class="inline-flex w-4 justify-center" x-show="stepState(step) === 'running'">
-                                <x-filament::loading-indicator class="h-4 w-4 text-primary-500" />
+                                <x-filament::loading-indicator class="h-4 w-4 text-gray-500 dark:text-gray-400" />
                             </span>
                             <span class="inline-flex w-4 justify-center" x-show="stepState(step) === 'failed'">
                                 <x-filament::icon icon="tabler-circle-x" class="h-4 w-4 text-danger-500" />
@@ -94,7 +94,7 @@
                     <summary class="cursor-pointer text-sm text-gray-500 dark:text-gray-400">{{ trans('admin/update.progress.log') }}</summary>
                     <pre
                         x-ref="log"
-                        class="mt-2 max-h-72 overflow-auto rounded-lg bg-gray-950 p-3 text-xs text-gray-200"
+                        class="mt-2 max-h-72 overflow-auto rounded-md bg-gray-950 p-3 text-xs text-gray-200"
                         x-text="(status?.log ?? []).join('\n')"
                     ></pre>
                 </details>
