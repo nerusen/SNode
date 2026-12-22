@@ -2,6 +2,17 @@
 
 .console-wrapper {
     position: relative;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-bottom: 0;
+    border-radius: 4px 4px 0 0;
+    background-color: #e4e4e7;
+    color: #18181b;
+}
+
+.dark .console-wrapper {
+    background-color: #18181b;
+    color: #e4e4e7;
 }
 
 /* Copy / download buttons over the top right corner, clear of the scrollbar. */
@@ -25,6 +36,73 @@
     border-top-left-radius: 4px;
     border-top-right-radius: 4px;
     overflow: hidden;
+    background-color: #e4e4e7;
+    color: #18181b;
+}
+
+.dark #terminal {
+    background-color: #18181b;
+    color: #e4e4e7;
+}
+
+.xterm,
+.xterm .xterm-viewport,
+.xterm .xterm-screen {
+    background-color: #e4e4e7 !important;
+}
+
+.dark .xterm,
+.dark .xterm .xterm-viewport,
+.dark .xterm .xterm-screen {
+    background-color: #18181b !important;
+}
+
+.console-input-bar {
+    border: 1px solid #d4d4d8;
+    border-top: 1px solid #d4d4d8;
+    border-radius: 0 0 4px 4px;
+    background-color: #e4e4e7;
+    color: #18181b;
+}
+
+.dark .console-input-bar {
+    border-color: #3f3f46;
+    border-top-color: #3f3f46;
+    background-color: #18181b;
+    color: #e4e4e7;
+}
+
+#send-command {
+    color: inherit;
+}
+
+#send-command::placeholder {
+    color: #52525b;
+    opacity: 1;
+}
+
+.dark #send-command::placeholder {
+    color: #a1a1aa;
+}
+
+.console-tools .fi-icon-btn {
+    color: #27272a;
+}
+
+.console-tools .fi-icon-btn > .fi-icon {
+    color: inherit;
+}
+
+.dark .console-tools .fi-icon-btn {
+    color: #e4e4e7;
+}
+
+.dark .console-tools .fi-icon-btn > .fi-icon {
+    color: inherit;
+}
+
+.console-input-bar .fi-icon {
+    color: inherit;
 }
 
 .xterm-selection div {
@@ -35,6 +113,18 @@
     padding-left: 10px;
     padding-top: 2px;
     padding-right: 10px;
+}
+
+@media (max-width: 639px) {
+    .console-tools {
+        top: 4px;
+        right: 18px;
+    }
+
+    .xterm .xterm-rows > div {
+        padding-left: 6px;
+        padding-right: 6px;
+    }
 }
 
 #send-command:read-only {

@@ -44,14 +44,14 @@
     </div>
 
     @if ($this->authorizeSendCommand())
-        <div class="flex items-center w-full border-t border-border overflow-hidden dark:bg-gray-900"
+        <div class="console-input-bar flex items-center w-full border-t border-border overflow-hidden"
              style="border-bottom-right-radius: 4px; border-bottom-left-radius: 4px;">
             <x-filament::icon
                 icon="tabler-chevrons-right"
             />
             <input
                 id="send-command"
-                class="w-full focus:outline-none focus:ring-0 border-none dark:bg-gray-900 p-1"
+                class="w-full focus:outline-none focus:ring-0 border-none bg-transparent p-1 text-xs sm:text-sm"
                 type="text"
                 :readonly="{{ $this->canSendCommand() ? 'false' : 'true' }}"
                 title="{{ $this->canSendCommand() ? '' : trans('server/console.command_blocked_title') }}"
@@ -66,27 +66,60 @@
 
     @script
     <script>
-        let theme = {
-            background: 'rgba(19,26,32,0.7)',
-            cursor: 'transparent',
-            black: '#000000',
-            red: '#E54B4B',
-            green: '#9ECE58',
-            yellow: '#FAED70',
-            blue: '#396FE2',
-            magenta: '#BB80B3',
-            cyan: '#2DDAFD',
-            white: '#d0d0d0',
-            brightBlack: 'rgba(255, 255, 255, 0.2)',
-            brightRed: '#FF5370',
-            brightGreen: '#C3E88D',
-            brightYellow: '#FFCB6B',
-            brightBlue: '#82AAFF',
-            brightMagenta: '#C792EA',
-            brightCyan: '#89DDFF',
-            brightWhite: '#ffffff',
-            selection: '#FAF089'
+        const consoleThemes = {
+            dark: {
+                background: '#18181b',
+                foreground: '#e4e4e7',
+                cursor: 'transparent',
+                black: '#000000',
+                red: '#E54B4B',
+                green: '#9ECE58',
+                yellow: '#FAED70',
+                blue: '#396FE2',
+                magenta: '#BB80B3',
+                cyan: '#2DDAFD',
+                white: '#d0d0d0',
+                brightBlack: 'rgba(255, 255, 255, 0.2)',
+                brightRed: '#FF5370',
+                brightGreen: '#C3E88D',
+                brightYellow: '#FFCB6B',
+                brightBlue: '#82AAFF',
+                brightMagenta: '#C792EA',
+                brightCyan: '#89DDFF',
+                brightWhite: '#ffffff',
+                selectionBackground: '#3f3f46',
+                selectionForeground: '#fafafa'
+            },
+            light: {
+                background: '#e4e4e7',
+                foreground: '#18181b',
+                cursor: 'transparent',
+                black: '#18181b',
+                red: '#b91c1c',
+                green: '#15803d',
+                yellow: '#a16207',
+                blue: '#1d4ed8',
+                magenta: '#a21caf',
+                cyan: '#0e7490',
+                white: '#3f3f46',
+                brightBlack: '#52525b',
+                brightRed: '#dc2626',
+                brightGreen: '#16a34a',
+                brightYellow: '#ca8a04',
+                brightBlue: '#2563eb',
+                brightMagenta: '#c026d3',
+                brightCyan: '#0891b2',
+                brightWhite: '#18181b',
+                selectionBackground: '#d4d4d8',
+                selectionForeground: '#18181b'
+            }
         };
+
+        const currentConsoleTheme = () => document.documentElement.classList.contains('dark')
+            ? consoleThemes.dark
+            : consoleThemes.light;
+
+        let theme = currentConsoleTheme();
 
         let options = {
             fontSize: {{ $userFontSize }},
@@ -95,10 +128,17 @@
             disableStdin: true,
             cursorStyle: 'underline',
             cursorInactiveStyle: 'underline',
-            allowTransparency: true,
+            allowTransparency: false,
+            minimumContrastRatio: 4.5,
             rows: {{ $userRows }},
             theme: theme
         };
+
+        // Small screens keep the user's font choice but drop the default 14px down so lines do not wrap.
+        if (window.matchMedia('(max-width: 639px)').matches) {
+            options.fontSize = Math.min(options.fontSize, 11);
+            options.lineHeight = 1.15;
+        }
 
         const { Terminal, FitAddon, WebLinksAddon, SearchAddon, SearchBarAddon, WebglAddon } = window.Xterm;
 
@@ -116,6 +156,17 @@
 
         terminal.open(document.getElementById('terminal'));
 
+        const applyConsoleTheme = () => {
+            terminal.options.theme = currentConsoleTheme();
+            terminal.refresh(0, terminal.rows - 1);
+        };
+
+        const themeObserver = new MutationObserver(applyConsoleTheme);
+        themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+
+        const colorSchemeMedia = window.matchMedia('(prefers-color-scheme: dark)');
+        colorSchemeMedia.addEventListener('change', applyConsoleTheme);
+
         fitAddon.fit(); // Fixes SPA issues.
 
         window.addEventListener('load', () => {
@@ -123,6 +174,14 @@
         });
 
         window.addEventListener('resize', () => {
+            const fontSize = window.matchMedia('(max-width: 639px)').matches ? Math.min({{ $userFontSize }}, 11) : {{ $userFontSize }};
+
+            if (terminal.options.fontSize !== fontSize) {
+                terminal.options.fontSize = fontSize;
+            }
+
+            terminal.options.lineHeight = window.matchMedia('(max-width: 639px)').matches ? 1.15 : 1.2;
+
             fitAddon.fit();
         });
 
@@ -189,7 +248,7 @@
             status === 'failure' && terminal.writeln(TERMINAL_PRELUDE + 'Transfer has failed.\u001b[0m');
 
         const handleDaemonErrorOutput = (line) =>
-            terminal.writeln(TERMINAL_PRELUDE + '\u001b[1m\u001b[41m' + line.replace(/(?:\r\n|\r|\n)$/im, '') + '\u001b[0m');
+            terminal.writeln(TERMINAL_PRELUDE + '\u001b[1m\u001b[41m\u001b[97m' + line.replace(/(?:\r\n|\r|\n)$/im, '') + '\u001b[0m');
 
         const handlePowerChangeEvent = (state) =>
             terminal.writeln(TERMINAL_PRELUDE + 'Server marked as ' + state + '...\u001b[0m');
@@ -399,6 +458,8 @@
             clearTimeout(reconnectTimer);
             stopListeningForServerState();
             stopReplayingOnWidgetLoad();
+            themeObserver.disconnect();
+            colorSchemeMedia.removeEventListener('change', applyConsoleTheme);
             socket?.close();
         }, { once: true });
 
