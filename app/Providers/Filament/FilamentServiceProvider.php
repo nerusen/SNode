@@ -235,6 +235,12 @@ class FilamentServiceProvider extends ServiceProvider
         Action::configureUsing(function (Action $action) {
             $action->iconSize(IconSize::Large);
 
+            // The Files page header is one labelled, neutral action bar, so those buttons keep their
+            // label whatever the user's icon-button preference is.
+            if (str_contains((string) ($action->getExtraAttributes()['class'] ?? ''), 'fi-file-action')) {
+                return;
+            }
+
             if (user()?->getCustomization(CustomizationKey::ButtonStyle)) {
                 $name = $action->getName();
 

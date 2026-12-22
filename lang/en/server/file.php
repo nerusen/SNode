@@ -9,6 +9,7 @@ return [
         'open' => 'Open',
         'download' => 'Download',
         'connect_sftp' => 'Open current folder in SFTP',
+        'connect_sftp_short' => 'SFTP',
         'copy' => [
             'title' => 'Copy',
             'notification' => 'File Copied',

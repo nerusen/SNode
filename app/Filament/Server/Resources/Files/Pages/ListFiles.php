@@ -2,7 +2,6 @@
 
 namespace App\Filament\Server\Resources\Files\Pages;
 
-use App\Enums\CustomizationKey;
 use App\Enums\EditorLanguages;
 use App\Enums\ResourceLimit;
 use App\Enums\SubuserPermission;
@@ -41,6 +40,7 @@ use Filament\Resources\Pages\PageRegistration;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Support\Enums\IconSize;
+use Filament\Support\Enums\Size;
 use Filament\Support\Facades\FilamentView;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Enums\PaginationMode;
@@ -496,9 +496,12 @@ class ListFiles extends ListRecords
         return [
             Action::make('new_file')
                 ->authorize(fn () => user()?->can(SubuserPermission::FileCreate, $server))
+                ->label(trans('server/file.actions.new_file.title'))
+                ->extraAttributes(['class' => 'fi-file-action'])
+                ->iconButton(false)
                 ->tooltip(trans('server/file.actions.new_file.title'))
-                ->iconButton()->icon(TablerIcon::FilePlus)
-                ->color('primary')
+                ->icon(TablerIcon::FilePlus)
+                ->size(Size::Small)
                 ->modalSubmitActionLabel(trans('server/file.actions.new_file.create'))
                 ->action(function ($data) {
                     $path = join_paths($this->path, $data['name']);
@@ -538,9 +541,12 @@ class ListFiles extends ListRecords
                 ]),
             Action::make('new_folder')
                 ->authorize(fn () => user()?->can(SubuserPermission::FileCreate, $server))
-                ->iconButton()->icon(TablerIcon::FolderPlus)
+                ->label(trans('server/file.actions.new_folder.title'))
+                ->extraAttributes(['class' => 'fi-file-action'])
+                ->iconButton(false)
+                ->icon(TablerIcon::FolderPlus)
+                ->size(Size::Small)
                 ->tooltip(trans('server/file.actions.new_folder.title'))
-                ->color('primary')
                 ->action(function ($data) {
                     try {
                         $this->getDaemonFileRepository()->createDirectory($data['name'], $this->path);
@@ -573,10 +579,12 @@ class ListFiles extends ListRecords
             Action::make('uploadURL')
                 ->authorize(fn () => user()?->can(SubuserPermission::FileCreate, $server))
                 ->label(trans('server/file.actions.upload.from_url'))
-                ->iconButton()->icon(TablerIcon::WorldDownload)
+                ->extraAttributes(['class' => 'fi-file-action'])
+                ->iconButton(false)
+                ->icon(TablerIcon::WorldDownload)
+                ->size(Size::Small)
                 ->tooltip(trans('server/file.actions.upload.from_url'))
                 ->modalHeading(trans('server/file.actions.upload.from_url'))
-                ->color('success')
                 ->action(function ($data) use ($server) {
                     static::throttle(ResourceLimit::FilePull, $server);
 
@@ -624,10 +632,11 @@ class ListFiles extends ListRecords
             Action::make('search')
                 ->authorize(fn () => user()?->can(SubuserPermission::FileRead, $server))
                 ->label(trans('server/file.actions.nested_search.title'))
-                ->iconButton()
-                ->tooltip(trans('server/file.actions.nested_search.title'))
-                ->color('primary')
+                ->extraAttributes(['class' => 'fi-file-action'])
+                ->iconButton(false)
                 ->icon(TablerIcon::FolderSearch)
+                ->size(Size::Small)
+                ->tooltip(trans('server/file.actions.nested_search.title'))
                 ->modalHeading(trans('server/file.actions.nested_search.title'))
                 ->modalSubmitActionLabel(trans('server/file.actions.nested_search.search'))
                 ->schema([
@@ -643,9 +652,13 @@ class ListFiles extends ListRecords
                     'path' => $this->path,
                 ]))),
             ConnectSftpAction::make()
-                ->label(trans('server/file.actions.connect_sftp'))
-                ->iconButton()
+                ->label(trans('server/file.actions.connect_sftp_short'))
+                ->extraAttributes(['class' => 'fi-file-action'])
+                ->iconButton(false)
                 ->tooltip(trans('server/file.actions.connect_sftp'))
+                ->color(null)
+                ->iconSize(IconSize::Small)
+                ->size(Size::Small)
                 ->directory($this->path),
         ];
     }
@@ -701,21 +714,13 @@ class ListFiles extends ListRecords
 
     public function fileUploadAction(): Action
     {
-        if (user()?->getCustomization(CustomizationKey::ButtonStyle)) {
-            return Action::make('fileUpload')
-                ->iconSize(IconSize::ExtraLarge)
-                ->iconButton()
-                ->color('success')
-                ->icon(TablerIcon::Upload)
-                ->tooltip(trans('server/file.actions.upload.title'))
-                ->extraAttributes(['@click' => 'triggerBrowse']);
-        }
-
         return Action::make('fileUpload')
-            ->hiddenLabel()
-            ->color('success')
+            ->label(trans('server/file.actions.upload.title'))
             ->icon(TablerIcon::Upload)
+            ->iconSize(IconSize::Small)
+            ->size(Size::Small)
+            ->iconButton(false)
             ->tooltip(trans('server/file.actions.upload.title'))
-            ->extraAttributes(['@click' => 'triggerBrowse']);
+            ->extraAttributes(['class' => 'fi-file-action', '@click' => 'triggerBrowse']);
     }
 }

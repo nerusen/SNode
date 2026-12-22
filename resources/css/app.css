@@ -698,6 +698,53 @@
         border-radius: var(--radius);
     }
 
+    /* Files page action bar: labelled neutral buttons that wrap instead of crowding. */
+    .fi-files-page .fi-header-actions-ctn > .fi-ac {
+        gap: 0.5rem;
+        justify-content: flex-start;
+    }
+
+    .fi-files-page .fi-file-action.fi-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.375rem;
+        min-height: 1.875rem;
+        padding: 0.375rem 0.625rem;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background-color: var(--background);
+        color: var(--foreground);
+        font-size: 0.75rem;
+        font-weight: 500;
+        line-height: 1;
+        white-space: nowrap;
+        box-shadow: none;
+    }
+
+    .fi-files-page .fi-file-action.fi-btn:hover {
+        background-color: var(--accent);
+        color: var(--accent-foreground);
+    }
+
+    .dark .fi-files-page .fi-file-action.fi-btn {
+        border-color: var(--border);
+        background-color: var(--background);
+        color: var(--foreground);
+    }
+
+    .dark .fi-files-page .fi-file-action.fi-btn:hover {
+        background-color: var(--accent);
+        color: var(--accent-foreground);
+    }
+
+    .fi-files-page .fi-file-action.fi-btn > .fi-icon {
+        width: 0.875rem;
+        height: 0.875rem;
+        flex-shrink: 0;
+        color: inherit;
+    }
+
     .fi-input-wrp {
         min-height: var(--density-control-height);
     }
