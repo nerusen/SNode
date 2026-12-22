@@ -8,7 +8,7 @@
      x-on:auxclick.prevent="if ($event.button === 1) {{ $component->redirectUrl(true) }}">
     <div class="absolute start-0 inset-y-0 w-1 fi-color fi-color-warning fi-bg-color-600" style="background-color: var(--bg);"></div>
 
-    <div class="flex-1 rounded-sm border border-gray-200 bg-white p-3 dark:border-white/10 dark:bg-gray-900">
+    <div class="flex-1 rounded-sm border border-gray-200 bg-white p-2.5 dark:border-white/10 dark:bg-gray-900 sm:p-3">
         @if($backgroundImage)
             <div style="
                 position: absolute;
@@ -27,15 +27,15 @@
             ])>
 
             <x-filament::loading-indicator class="h-6 w-6" />
-            <h2 class="text-xl font-bold">
+            <h2 class="text-base font-semibold sm:text-xl sm:font-bold">
                 {{ $server->name }}
                 <span class="dark:text-gray-400">({{ trans('server/dashboard.loading') }})</span>
             </h2>
         </div>
 
         @if ($server->description)
-            <div class="text-left mb-1 ml-4 pl-4">
-                <p class="text-base dark:text-gray-400">{{ Str::limit($server->description, 40, preserveWords: true) }}</p>
+            <div class="text-left mb-1 ml-2 pl-2 sm:ml-4 sm:pl-4">
+                <p class="text-xs dark:text-gray-400 sm:text-base">{{ Str::limit($server->description, 40, preserveWords: true) }}</p>
             </div>
         @endif
 

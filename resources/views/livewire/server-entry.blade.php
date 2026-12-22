@@ -16,7 +16,7 @@
 
     <div class="absolute start-0 inset-y-0 w-1 fi-color fi-color-{{ $server->condition->getColor() }} fi-bg-color-600" style="background-color: var(--bg);"> </div>
 
-    <div class="flex-1 rounded-sm border border-gray-200 bg-white p-3 dark:border-white/10 dark:bg-gray-900">
+    <div class="flex-1 rounded-sm border border-gray-200 bg-white p-2.5 dark:border-white/10 dark:bg-gray-900 sm:p-3">
         @if($backgroundImage)
             <div style="
                 position: absolute;
@@ -31,7 +31,7 @@
 
         <div @class([
             'flex items-center gap-2',
-            'mb-5' => !$server->description,
+            'mb-2 sm:mb-5' => !$server->description,
         ])>
             <x-filament::icon-button
                 :icon="$server->condition->getIcon()"
@@ -39,7 +39,7 @@
                 :tooltip="$server->condition->getLabel()"
                 size="lg"
             />
-            <h2 class="text-xl font-bold">
+            <h2 class="text-base font-semibold sm:text-xl sm:font-bold">
                 {{ $server->name }}
                 <span class="dark:text-gray-400">
                     ({{ $server->formatResource(\App\Enums\ServerResourceType::Uptime) }})
@@ -56,8 +56,8 @@
         </div>
 
         @if ($server->description)
-            <div class="text-left mb-1 ml-4 pl-4">
-                <p class="text-base dark:text-gray-400">{{ Str::limit($server->description, 40, preserveWords: true) }}</p>
+            <div class="text-left mb-1 ml-2 pl-2 sm:ml-4 sm:pl-4">
+                <p class="text-xs dark:text-gray-400 sm:text-base">{{ Str::limit($server->description, 40, preserveWords: true) }}</p>
             </div>
         @endif
 

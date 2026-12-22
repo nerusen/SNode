@@ -37,6 +37,11 @@ class ServerOverview extends StatsOverviewWidget
         ];
     }
 
+    protected function getColumns(): int|array|null
+    {
+        return ['default' => 2, 'sm' => 3];
+    }
+
     private function status(): HtmlString
     {
         return new HtmlString('<span id="server-stat-status">' . e($this->statusText()) . '</span>');

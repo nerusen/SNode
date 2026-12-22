@@ -50,10 +50,10 @@
         </style>
     @endif
 
-    <div @class(['flex flex-col gap-2'])>
+    <div @class(['flex flex-col gap-1 sm:gap-2'])>
         <div
             @class(['relative rounded-full overflow-hidden w-full'])
-            style="height: 0.725rem; background-color: {{ $lightBackgroundColor }};"
+            style="height: 0.5rem; background-color: {{ $lightBackgroundColor }};"
             role="progressbar"
             aria-valuenow="{{ $currentValue }}"
             aria-valuemin="0"
@@ -67,7 +67,7 @@
         </div>
         <span
             @class([
-                'text-sm text-center',
+                'text-xs sm:text-sm text-center',
                 'text-gray-500 dark:text-gray-400' => ! $isDanger,
                 'font-bold' => $isDanger,
                 $animClass => $isDanger && $animClass,
