@@ -650,7 +650,7 @@ class EditProfile extends BaseEditProfile
                                                             <style>
                                                             {$style}
                                                             </style>
-                                                            <span class="preview-text">The quick blue pelican jumps over the lazy pterodactyl. :)</span>
+                                                            <span class="preview-text">The quick brown fox jumps over the lazy dog. :)</span>
                                                         HTML);
                                 }),
                             TextInput::make('console_graph_period')

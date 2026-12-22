@@ -42,7 +42,7 @@ return [
         'unsupported_config' => 'The .pelicanconfig version ":version" is not supported.',
         'egg_missing' => 'The egg ":egg" is not on this panel',
         'egg_missing_body' => 'Import the egg or choose another one. Variables are matched by name.',
-        'egg_missing_hub_body' => '":egg" is available in the Pelican Hub. Install it to use the backup\'s egg settings, or choose another egg.',
+        'egg_missing_hub_body' => '":egg" is available in the SNode Hub. Install it to use the backup\'s egg settings, or choose another egg.',
         'install_from_hub' => 'Install from Hub',
         'install_from_hub_failed' => 'The egg could not be installed from the Hub',
         'installed_from_hub' => 'Installed ":egg" from the Hub',

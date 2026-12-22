@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="refresh" content="15">
-    <title>{{ config('app.name', 'Pelican') }} is updating</title>
+    <title>SNode is updating</title>
     <style>
         :root { color-scheme: light dark; --bg: #f4f4f5; --fg: #18181b; --muted: #71717a; --card: #ffffff; }
         @media (prefers-color-scheme: dark) { :root { --bg: #09090b; --fg: #fafafa; --muted: #a1a1aa; --card: #18181b; } }
@@ -17,7 +17,7 @@
 </head>
 <body>
     <main>
-        <h1>{{ config('app.name', 'Pelican') }} is updating</h1>
+        <h1>SNode is updating</h1>
         <p>This usually takes a few minutes. The page will reload by itself once the update is done.</p>
     </main>
 </body>

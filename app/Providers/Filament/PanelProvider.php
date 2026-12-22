@@ -55,9 +55,10 @@ abstract class PanelProvider extends BasePanelProvider
                 '*/oauth/redirect/*',
             ])
             ->databaseNotifications()
-            ->brandName(config('app.name', 'Pelican'))
-            ->brandLogo(config('app.logo'))
-            ->brandLogoHeight('2rem')
+            ->brandName('SNode')
+            ->brandLogo('/images/logo-black.png')
+            ->darkModeBrandLogo('/images/logo-white.png')
+            ->brandLogoHeight('2.5rem')
             ->favicon(config('app.favicon', '/pelican.ico'))
             ->topNavigation(function () {
                 $navigationType = user()?->getCustomization(CustomizationKey::TopNavigation);

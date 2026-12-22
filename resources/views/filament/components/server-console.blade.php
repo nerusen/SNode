@@ -5,7 +5,7 @@
         $userFontSize = (int) user()?->getCustomization(\App\Enums\CustomizationKey::ConsoleFontSize);
         $userRows = (int) user()?->getCustomization(\App\Enums\CustomizationKey::ConsoleRows);
 
-        $terminalPrelude = str(config('app.name'))->slug()->lower()->toString();
+        $terminalPrelude = 'snode';
 
         $componentName = fn (string $class) => app('livewire.finder')->normalizeName($class);
     @endphp

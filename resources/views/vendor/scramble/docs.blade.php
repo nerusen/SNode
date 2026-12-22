@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <title>{{ $config->get('ui.title', config('app.name') . ' - API Docs') }}</title>
+    <title>{{ $config->get('ui.title', 'SNode - API Docs') }}</title>
 
     <script src="https://unpkg.com/@stoplight/elements@8.3.4/web-components.min.js"></script>
     <link rel="stylesheet" href="https://unpkg.com/@stoplight/elements@8.3.4/styles.min.css">

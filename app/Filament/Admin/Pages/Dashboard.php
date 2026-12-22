@@ -25,7 +25,7 @@ class Dashboard extends BaseDashboard
 
     public function getHeading(): string
     {
-        return trans('admin/dashboard.heading', ['app' => config('app.name')]);
+        return trans('admin/dashboard.heading', ['app' => 'SNode']);
     }
 
     public function getSubheading(): string

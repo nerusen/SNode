@@ -63,18 +63,19 @@ class FilamentServiceProvider extends ServiceProvider
             fn () => Blade::render('@livewire(\App\Livewire\AlertBannerContainer::class)'),
         );
 
-        $appName = config('app.name', 'Pelican');
+        $appName = 'SNode';
 
         if (config('panel.demo')) {
             $time = now()->setMinute(0)->addHour()->diffForHumans(syntax: CarbonInterface::DIFF_ABSOLUTE);
             $appName = "{$appName} - Reset in {$time}";
-        } elseif (strtolower($appName) !== 'pelican') {
-            $appName = "{$appName} - Powered by Pelican";
         }
 
         FilamentView::registerRenderHook(
             PanelsRenderHook::FOOTER,
-            fn () => Blade::render('filament.layouts.footer', ['appName' => $appName]),
+            fn () => Blade::render('filament.layouts.footer', [
+                'appName' => $appName,
+                'author' => 'Nelsen Creative',
+            ]),
         );
 
         FilamentView::registerRenderHook(

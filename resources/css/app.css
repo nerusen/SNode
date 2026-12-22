@@ -28,6 +28,12 @@
 
 @custom-variant dark (.dark &);
 
+.fi-logo {
+    width: auto;
+    max-width: min(11rem, 42vw);
+    object-fit: contain;
+}
+
 /* A dashboard card renders empty once its server is no longer accessible, so drop its grid cell as well. */
 .fi-ta-record:has([data-inaccessible-server]) {
     display: none;
