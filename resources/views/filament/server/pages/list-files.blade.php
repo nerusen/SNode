@@ -1,11 +1,11 @@
-<x-filament-panels::page>
+<x-filament-panels::page class="fi-files-page">
     <div
         x-data="fileDropZone(@js(\Filament\Facades\Filament::getTenant()->uuid))"
         @dragenter.window="onDragEnter($event)"
         @dragleave.window="onDragLeave($event)"
         @dragover.window.prevent
         @drop.window="onDrop($event)"
-        class="relative"
+        class="relative fi-files-dropzone"
     >
         <div
             x-show="isDragging"

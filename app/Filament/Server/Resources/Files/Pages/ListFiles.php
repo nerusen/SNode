@@ -479,161 +479,175 @@ class ListFiles extends ListRecords
                             $this->refreshPage();
                         }),
                 ]),
+            ]);
+    }
 
-                Action::make('new_file')
-                    ->authorize(fn () => user()?->can(SubuserPermission::FileCreate, $server))
-                    ->tooltip(trans('server/file.actions.new_file.title'))
-                    ->hiddenLabel()->icon(TablerIcon::FilePlus)
-                    ->color('primary')
-                    ->modalSubmitActionLabel(trans('server/file.actions.new_file.create'))
-                    ->action(function ($data) {
-                        $path = join_paths($this->path, $data['name']);
-                        try {
-                            $this->getDaemonFileRepository()->putContent($path, $data['editor'] ?? '');
+    /**
+     * The file actions live in the page header so they share one gapped action bar with the
+     * title, instead of being squeezed against the table search field.
+     *
+     * @return array<Action>
+     */
+    protected function getDefaultHeaderActions(): array
+    {
+        /** @var Server $server */
+        $server = Filament::getTenant();
 
-                            Activity::event('server:file.write')
-                                ->property('file', $path)
-                                ->log();
+        return [
+            Action::make('new_file')
+                ->authorize(fn () => user()?->can(SubuserPermission::FileCreate, $server))
+                ->tooltip(trans('server/file.actions.new_file.title'))
+                ->iconButton()->icon(TablerIcon::FilePlus)
+                ->color('primary')
+                ->modalSubmitActionLabel(trans('server/file.actions.new_file.create'))
+                ->action(function ($data) {
+                    $path = join_paths($this->path, $data['name']);
+                    try {
+                        $this->getDaemonFileRepository()->putContent($path, $data['editor'] ?? '');
 
-                            $this->refreshPage();
-                        } catch (FileExistsException) {
-                            AlertBanner::make('file_already_exists')
-                                ->title(trans('server/file.alerts.file_already_exists.title', ['name' => $path]))
-                                ->danger()
-                                ->closable()
-                                ->send();
-
-                            $this->refreshPage(true);
-                        }
-                    })
-                    ->schema([
-                        TextInput::make('name')
-                            ->label(trans('server/file.actions.new_file.file_name'))
-                            ->required(),
-                        Select::make('lang')
-                            ->label(trans('server/file.actions.new_file.syntax'))
-                            ->searchable()
-                            ->live()
-                            ->options(EditorLanguages::class)
-                            ->selectablePlaceholder(false)
-                            ->afterStateUpdated(fn ($state) => $this->dispatch('setLanguage', lang: $state))
-                            ->default(EditorLanguages::plaintext->value),
-                        MonacoEditor::make('editor')
-                            ->hiddenLabel()
-                            ->language(fn (Get $get) => $get('lang') ?? 'plaintext'),
-                    ]),
-                Action::make('new_folder')
-                    ->authorize(fn () => user()?->can(SubuserPermission::FileCreate, $server))
-                    ->hiddenLabel()->icon(TablerIcon::FolderPlus)
-                    ->tooltip(trans('server/file.actions.new_folder.title'))
-                    ->color('primary')
-                    ->action(function ($data) {
-                        try {
-                            $this->getDaemonFileRepository()->createDirectory($data['name'], $this->path);
-
-                            Activity::event('server:file.create-directory')
-                                ->property(['directory' => $this->path, 'name' => $data['name']])
-                                ->log();
-
-                            $this->refreshPage();
-                        } catch (FileExistsException) {
-                            $path = join_paths($this->path, $data['name']);
-
-                            AlertBanner::make('folder_already_exists')
-                                ->title(trans('server/file.alerts.file_already_exists.title', ['name' => $path]))
-                                ->danger()
-                                ->closable()
-                                ->send();
-
-                            $this->refreshPage(true);
-                        }
-                    })
-                    ->schema([
-                        TextInput::make('name')
-                            ->label(trans('server/file.actions.new_folder.folder_name'))
-                            ->required(),
-                    ]),
-                Action::make('uploadFile')
-                    ->authorize(fn () => user()?->can(SubuserPermission::FileCreate, $server))
-                    ->view('filament.server.pages.file-upload'),
-                Action::make('uploadURL')
-                    ->authorize(fn () => user()?->can(SubuserPermission::FileCreate, $server))
-                    ->label(trans('server/file.actions.upload.from_url'))
-                    ->hiddenLabel()->icon(TablerIcon::WorldDownload)
-                    ->tooltip(trans('server/file.actions.upload.from_url'))
-                    ->modalHeading(trans('server/file.actions.upload.from_url'))
-                    ->color('success')
-                    ->action(function ($data) use ($server) {
-                        static::throttle(ResourceLimit::FilePull, $server);
-
-                        try {
-                            $this->getDaemonFileRepository()->pull($data['url'], $this->path);
-                        } catch (RequestException|ConnectionException $exception) {
-                            // A refusal is about the link the user gave, only a node that can't be reached or doesn't match its token is worth logging.
-                            if ($exception instanceof ConnectionException) {
-                                Log::error('The node did not accept the file pull request.', [
-                                    'server' => $server->uuid,
-                                    'node' => $server->node_id,
-                                    'exception' => $exception,
-                                ]);
-                            }
-
-                            Notification::make()
-                                ->title(trans('server/file.actions.upload.pull_failed'))
-                                ->body($exception instanceof RequestException ? ($exception->response->json('error') ?? $exception->getMessage()) : $exception->getMessage())
-                                ->danger()
-                                ->send();
-
-                            return;
-                        }
-
-                        Activity::event('server:file.pull')
-                            ->property('url', $data['url'])
-                            ->property('directory', $this->path)
+                        Activity::event('server:file.write')
+                            ->property('file', $path)
                             ->log();
 
-                        // The node downloads the file in the background, so it is usually not there yet.
-                        Notification::make()
-                            ->title(trans('server/file.actions.upload.pull_started'))
-                            ->body(trans('server/file.actions.upload.pull_started_body'))
-                            ->success()
+                        $this->refreshPage();
+                    } catch (FileExistsException) {
+                        AlertBanner::make('file_already_exists')
+                            ->title(trans('server/file.alerts.file_already_exists.title', ['name' => $path]))
+                            ->danger()
+                            ->closable()
                             ->send();
 
+                        $this->refreshPage(true);
+                    }
+                })
+                ->schema([
+                    TextInput::make('name')
+                        ->label(trans('server/file.actions.new_file.file_name'))
+                        ->required(),
+                    Select::make('lang')
+                        ->label(trans('server/file.actions.new_file.syntax'))
+                        ->searchable()
+                        ->live()
+                        ->options(EditorLanguages::class)
+                        ->selectablePlaceholder(false)
+                        ->afterStateUpdated(fn ($state) => $this->dispatch('setLanguage', lang: $state))
+                        ->default(EditorLanguages::plaintext->value),
+                    MonacoEditor::make('editor')
+                        ->hiddenLabel()
+                        ->language(fn (Get $get) => $get('lang') ?? 'plaintext'),
+                ]),
+            Action::make('new_folder')
+                ->authorize(fn () => user()?->can(SubuserPermission::FileCreate, $server))
+                ->iconButton()->icon(TablerIcon::FolderPlus)
+                ->tooltip(trans('server/file.actions.new_folder.title'))
+                ->color('primary')
+                ->action(function ($data) {
+                    try {
+                        $this->getDaemonFileRepository()->createDirectory($data['name'], $this->path);
+
+                        Activity::event('server:file.create-directory')
+                            ->property(['directory' => $this->path, 'name' => $data['name']])
+                            ->log();
+
                         $this->refreshPage();
-                    })
-                    ->schema([
-                        TextInput::make('url')
-                            ->label(trans('server/file.actions.upload.url'))
-                            ->required()
-                            ->url(),
-                    ]),
-                Action::make('search')
-                    ->authorize(fn () => user()?->can(SubuserPermission::FileRead, $server))
-                    ->label(trans('server/file.actions.nested_search.title'))
-                    ->hiddenLabel()
-                    ->tooltip(trans('server/file.actions.nested_search.title'))
-                    ->color('primary')
-                    ->icon(TablerIcon::FolderSearch)
-                    ->modalHeading(trans('server/file.actions.nested_search.title'))
-                    ->modalSubmitActionLabel(trans('server/file.actions.nested_search.search'))
-                    ->schema([
-                        TextInput::make('searchTerm')
-                            ->label(trans('server/file.actions.nested_search.search_term'))
-                            ->placeholder(trans('server/file.actions.nested_search.search_term_placeholder'))
-                            ->required()
-                            ->regex('/^[^*]*\*?[^*]*$/')
-                            ->minValue(3),
-                    ])
-                    ->action(fn ($data) => redirect(SearchFiles::getUrl([
-                        'searchTerm' => $data['searchTerm'],
-                        'path' => $this->path,
-                    ]))),
-                ConnectSftpAction::make()
-                    ->label(trans('server/file.actions.connect_sftp'))
-                    ->hiddenLabel()
-                    ->tooltip(trans('server/file.actions.connect_sftp'))
-                    ->directory($this->path),
-            ]);
+                    } catch (FileExistsException) {
+                        $path = join_paths($this->path, $data['name']);
+
+                        AlertBanner::make('folder_already_exists')
+                            ->title(trans('server/file.alerts.file_already_exists.title', ['name' => $path]))
+                            ->danger()
+                            ->closable()
+                            ->send();
+
+                        $this->refreshPage(true);
+                    }
+                })
+                ->schema([
+                    TextInput::make('name')
+                        ->label(trans('server/file.actions.new_folder.folder_name'))
+                        ->required(),
+                ]),
+            Action::make('uploadFile')
+                ->authorize(fn () => user()?->can(SubuserPermission::FileCreate, $server))
+                ->view('filament.server.pages.file-upload'),
+            Action::make('uploadURL')
+                ->authorize(fn () => user()?->can(SubuserPermission::FileCreate, $server))
+                ->label(trans('server/file.actions.upload.from_url'))
+                ->iconButton()->icon(TablerIcon::WorldDownload)
+                ->tooltip(trans('server/file.actions.upload.from_url'))
+                ->modalHeading(trans('server/file.actions.upload.from_url'))
+                ->color('success')
+                ->action(function ($data) use ($server) {
+                    static::throttle(ResourceLimit::FilePull, $server);
+
+                    try {
+                        $this->getDaemonFileRepository()->pull($data['url'], $this->path);
+                    } catch (RequestException|ConnectionException $exception) {
+                        // A refusal is about the link the user gave, only a node that can't be reached or doesn't match its token is worth logging.
+                        if ($exception instanceof ConnectionException) {
+                            Log::error('The node did not accept the file pull request.', [
+                                'server' => $server->uuid,
+                                'node' => $server->node_id,
+                                'exception' => $exception,
+                            ]);
+                        }
+
+                        Notification::make()
+                            ->title(trans('server/file.actions.upload.pull_failed'))
+                            ->body($exception instanceof RequestException ? ($exception->response->json('error') ?? $exception->getMessage()) : $exception->getMessage())
+                            ->danger()
+                            ->send();
+
+                        return;
+                    }
+
+                    Activity::event('server:file.pull')
+                        ->property('url', $data['url'])
+                        ->property('directory', $this->path)
+                        ->log();
+
+                    // The node downloads the file in the background, so it is usually not there yet.
+                    Notification::make()
+                        ->title(trans('server/file.actions.upload.pull_started'))
+                        ->body(trans('server/file.actions.upload.pull_started_body'))
+                        ->success()
+                        ->send();
+
+                    $this->refreshPage();
+                })
+                ->schema([
+                    TextInput::make('url')
+                        ->label(trans('server/file.actions.upload.url'))
+                        ->required()
+                        ->url(),
+                ]),
+            Action::make('search')
+                ->authorize(fn () => user()?->can(SubuserPermission::FileRead, $server))
+                ->label(trans('server/file.actions.nested_search.title'))
+                ->iconButton()
+                ->tooltip(trans('server/file.actions.nested_search.title'))
+                ->color('primary')
+                ->icon(TablerIcon::FolderSearch)
+                ->modalHeading(trans('server/file.actions.nested_search.title'))
+                ->modalSubmitActionLabel(trans('server/file.actions.nested_search.search'))
+                ->schema([
+                    TextInput::make('searchTerm')
+                        ->label(trans('server/file.actions.nested_search.search_term'))
+                        ->placeholder(trans('server/file.actions.nested_search.search_term_placeholder'))
+                        ->required()
+                        ->regex('/^[^*]*\*?[^*]*$/')
+                        ->minValue(3),
+                ])
+                ->action(fn ($data) => redirect(SearchFiles::getUrl([
+                    'searchTerm' => $data['searchTerm'],
+                    'path' => $this->path,
+                ]))),
+            ConnectSftpAction::make()
+                ->label(trans('server/file.actions.connect_sftp'))
+                ->iconButton()
+                ->tooltip(trans('server/file.actions.connect_sftp'))
+                ->directory($this->path),
+        ];
     }
 
     private function refreshPage(bool $oneBack = false): void

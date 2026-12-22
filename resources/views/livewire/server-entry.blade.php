@@ -39,18 +39,15 @@
                 :tooltip="$server->condition->getLabel()"
                 size="lg"
             />
-            <h2 class="text-base font-semibold sm:text-xl sm:font-bold">
+            <h2 class="min-w-0 flex-1 truncate text-base font-semibold sm:text-xl sm:font-bold">
                 {{ $server->name }}
                 <span class="dark:text-gray-400">
                     ({{ $server->formatResource(\App\Enums\ServerResourceType::Uptime) }})
                 </span>
             </h2>
             @if ($actiongroup->isVisible())
-                <div class="end-0">
-                    <div class="flex-1 bg-white dark:bg-gray-900 rounded-b-sm overflow-hidden p-1"
-                         x-on:click.stop>
-                        {{ $actiongroup }}
-                    </div>
+                <div class="shrink-0" x-on:click.stop>
+                    {{ $actiongroup }}
                 </div>
             @endif
         </div>

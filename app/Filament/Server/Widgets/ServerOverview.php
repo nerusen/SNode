@@ -39,7 +39,8 @@ class ServerOverview extends StatsOverviewWidget
 
     protected function getColumns(): int|array|null
     {
-        return ['default' => 2, 'sm' => 3];
+        // Two per row on phones, a full six-card strip once there is room for it.
+        return ['default' => 2, 'sm' => 3, 'xl' => 6];
     }
 
     private function status(): HtmlString

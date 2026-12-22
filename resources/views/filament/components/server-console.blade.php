@@ -21,48 +21,7 @@
     @vite(['resources/js/console.js', 'resources/css/console.css'])
     @endassets
 
-    <div class="console-wrapper" wire:ignore>
-        <div id="terminal"></div>
-        <div class="console-tools">
-            <x-filament::icon-button
-                id="console-copy"
-                icon="tabler-copy"
-                color="gray"
-                size="sm"
-                :label="trans('server/console.copy')"
-                :tooltip="trans('server/console.copy')"
-            />
-            <x-filament::icon-button
-                id="console-download"
-                icon="tabler-download"
-                color="gray"
-                size="sm"
-                :label="trans('server/console.download')"
-                :tooltip="trans('server/console.download')"
-            />
-        </div>
-    </div>
-
-    @if ($this->authorizeSendCommand())
-        <div class="console-input-bar flex items-center w-full border-t border-border overflow-hidden"
-             style="border-bottom-right-radius: 4px; border-bottom-left-radius: 4px;">
-            <x-filament::icon
-                icon="tabler-chevrons-right"
-            />
-            <input
-                id="send-command"
-                class="w-full focus:outline-none focus:ring-0 border-none bg-transparent p-1 text-xs sm:text-sm"
-                type="text"
-                :readonly="{{ $this->canSendCommand() ? 'false' : 'true' }}"
-                title="{{ $this->canSendCommand() ? '' : trans('server/console.command_blocked_title') }}"
-                placeholder="{{ $this->canSendCommand() ? trans('server/console.command') : trans('server/console.command_blocked') }}"
-                wire:model="input"
-                wire:keydown.enter="enter"
-                wire:keydown.up.prevent="up"
-                wire:keydown.down="down"
-            >
-        </div>
-    @endif
+    @include('filament.components.server-console-frame')
 
     @script
     <script>
@@ -222,13 +181,13 @@
             return lines.join('\n') + '\n';
         };
 
-        document.getElementById('console-copy').addEventListener('click', () => {
+        document.getElementById('console-copy')?.addEventListener('click', () => {
             navigator.clipboard.writeText(consoleText())
                 .then(() => new window.FilamentNotification().title(@js(trans('server/console.copied'))).success().send())
                 .catch(() => new window.FilamentNotification().title(@js(trans('server/console.copy_failed'))).danger().send());
         });
 
-        document.getElementById('console-download').addEventListener('click', () => {
+        document.getElementById('console-download')?.addEventListener('click', () => {
             const now = new Date();
             const pad = (n) => String(n).padStart(2, '0');
             const stamp = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}_${pad(now.getHours())}-${pad(now.getMinutes())}-${pad(now.getSeconds())}`;
@@ -291,7 +250,7 @@
             const state = window.ServerStats.state();
 
             if (latest) {
-                setStatText('server-network-heading', `- ↓${window.ServerStats.bytesToReadable(latest.rx)} - ↑${window.ServerStats.bytesToReadable(latest.tx)}`);
+                setStatText('server-network-heading', `- â†“${window.ServerStats.bytesToReadable(latest.rx)} - â†‘${window.ServerStats.bytesToReadable(latest.tx)}`);
                 setStatText('server-disk-io-heading', latest.read == null
                     ? `- ${window.ServerStats.unknownLabel()}`
                     : `- R ${window.ServerStats.bytesToReadable(latest.read)} - W ${window.ServerStats.bytesToReadable(latest.write)}`);

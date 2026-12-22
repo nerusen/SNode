@@ -78,8 +78,10 @@ class FilamentServiceProvider extends ServiceProvider
             ]),
         );
 
+        // Loaded after the panel stylesheet: app.css bundles the Filament sources, so loading it first
+        // let the published copy win every equal-specificity tie and forced !important overrides.
         FilamentView::registerRenderHook(
-            PanelsRenderHook::STYLES_BEFORE,
+            PanelsRenderHook::STYLES_AFTER,
             fn () => Blade::render("@vite(['resources/css/app.css'])")
         );
 

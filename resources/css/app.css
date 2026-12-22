@@ -89,6 +89,8 @@
     --density-card-x: 1rem;
     --density-gap: 0.75rem;
     --density-icon: 1rem;
+    --density-icon-btn: 2rem;
+    --density-icon-gap: 0.5rem;
     --gray-50: oklch(0.985 0 0);
     --gray-100: oklch(0.967 0.001 286.375);
     --gray-200: oklch(0.92 0.004 286.32);
@@ -132,6 +134,8 @@
     --density-card-x: 1rem;
     --density-gap: 0.75rem;
     --density-icon: 1rem;
+    --density-icon-btn: 2rem;
+    --density-icon-gap: 0.5rem;
     --gray-50: oklch(0.985 0 0);
     --gray-100: oklch(0.94 0 0);
     --gray-200: oklch(0.87 0 0);
@@ -269,11 +273,34 @@
         color: var(--accent-foreground);
     }
 
+    /* Active item is a solid pill; the hover tint is too faint to read as the current page. */
+    .fi-sidebar-item.fi-active > .fi-sidebar-item-btn {
+        background-color: var(--primary);
+        color: var(--primary-foreground);
+        font-weight: 500;
+    }
+
     .fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-icon,
-    .fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-sidebar-item-label,
+    .fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-sidebar-item-label {
+        color: var(--primary-foreground);
+    }
+
+    .fi-sidebar-group-label {
+        font-size: 0.6875rem;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--muted-foreground);
+    }
+
+    .fi-topbar-item.fi-active .fi-topbar-item-btn {
+        background-color: var(--primary);
+        color: var(--primary-foreground);
+    }
+
     .fi-topbar-item.fi-active .fi-topbar-item-btn > .fi-icon,
     .fi-topbar-item.fi-active .fi-topbar-item-label {
-        color: var(--accent-foreground);
+        color: var(--primary-foreground);
     }
 
     .fi-sidebar.fi-sidebar-open {
@@ -535,13 +562,15 @@
         --density-font-body: 0.8125rem;
         --density-font-meta: 0.6875rem;
         --density-font-heading: 1.125rem;
-        --density-control-height: 1.75rem;
+        --density-control-height: 1.875rem;
         --density-row-y: 0.375rem;
-        --density-row-x: 0.5rem;
+        --density-row-x: 0.625rem;
         --density-card-y: 0.5rem;
         --density-card-x: 0.75rem;
         --density-gap: 0.5rem;
         --density-icon: 0.875rem;
+        --density-icon-btn: 1.875rem;
+        --density-icon-gap: 0.375rem;
     }
 }
 
@@ -572,6 +601,12 @@
 
     .fi-page-content {
         gap-y: 1rem;
+    }
+
+    /* Filament grids carry no gap of their own, so every Bento grid reads as one block. */
+    .fi-grid {
+        column-gap: var(--density-gap);
+        row-gap: var(--density-gap);
     }
 
     .fi-wi {
@@ -627,12 +662,40 @@
         height: var(--density-icon);
     }
 
-    .fi-btn-group {
-        border-radius: var(--radius);
+    /* One action bar shape: square buttons, even gaps, vertical centering, wraps cleanly on mobile. */
+    .fi-ac {
+        gap: var(--density-icon-gap);
+        align-items: center;
+        row-gap: var(--density-icon-gap);
     }
 
-    .fi-btn-group > .fi-btn {
+    /* Page header controls hug the right edge, next to the title on wide screens. */
+    .fi-header-actions-ctn > .fi-ac {
+        justify-content: flex-end;
+    }
+
+    .fi-ac > .fi-icon-btn,
+    .fi-header-actions-ctn .fi-icon-btn,
+    .fi-ta-actions > .fi-icon-btn {
+        width: var(--density-icon-btn);
+        height: var(--density-icon-btn);
+        flex-shrink: 0;
+    }
+
+    .fi-ac > .fi-icon-btn > .fi-icon,
+    .fi-header-actions-ctn .fi-icon-btn > .fi-icon,
+    .fi-ta-actions > .fi-icon-btn > .fi-icon {
+        width: var(--density-icon);
+        height: var(--density-icon);
+    }
+
+    /* Icon-only buttons in groups stay square; labelled groups keep breathing room between segments. */
+    .fi-btn-group > .fi-btn:not(.fi-icon-btn) {
         padding-inline: 0.625rem;
+    }
+
+    .fi-btn-group {
+        border-radius: var(--radius);
     }
 
     .fi-input-wrp {
@@ -727,6 +790,17 @@
         padding-block: 0.5rem;
     }
 
+    /* Filters and view switches sit right after the search box, not spread across the bar. */
+    .fi-ta-header-toolbar > :nth-child(2) {
+        margin-inline-start: 0;
+    }
+
+    .fi-ta-header-toolbar > .fi-ta-search-field {
+        flex: 1 1 12rem;
+        min-width: 0;
+        max-width: 28rem;
+    }
+
     .fi-ta-header-toolbar .fi-input-wrp {
         min-height: 1.75rem;
     }
@@ -751,7 +825,7 @@
     }
 
     .fi-ta-actions {
-        gap: 0.5rem;
+        gap: var(--density-icon-gap);
     }
 
     .fi-ta-actions .fi-icon-btn {
@@ -877,70 +951,69 @@
     display: none;
 }
 
-/* Final mobile density pass. Keep last so it wins over Filament component defaults. */
+/* Mobile density pass. Keep last so it wins over Filament component defaults without !important. */
 @media (max-width: 640px) {
     .fi-body {
         --topbar-height: 2.75rem;
-        font-size: 0.8125rem !important;
+        font-size: 0.8125rem;
     }
 
     .fi-main {
-        padding: 0.625rem !important;
+        padding: 0.625rem;
     }
 
     .fi-page,
     .fi-page-content {
-        gap: 0.625rem !important;
+        gap: 0.625rem;
     }
 
     .fi-page-header-main-ctn {
-        gap-y: 0.625rem !important;
-        padding-block: 0.625rem !important;
+        gap-y: 0.625rem;
+        padding-block: 0.625rem;
     }
 
     .fi-section-content,
     .fi-section-header,
     .fi-section-footer {
-        padding: 0.5rem 0.75rem !important;
+        padding: 0.5rem 0.75rem;
     }
 
-    .fi-topbar,
-    .fi-topbar nav {
-        min-height: 2.75rem !important;
-        padding-inline: 0.75rem !important;
+    .fi-topbar {
+        min-height: 2.75rem;
+        padding-inline: 0.75rem;
     }
 
     .fi-topbar .fi-icon-btn,
     .fi-topbar .fi-avatar {
-        width: 1.75rem !important;
-        height: 1.75rem !important;
+        width: 1.75rem;
+        height: 1.75rem;
     }
 
     .fi-topbar .fi-icon {
-        width: 1rem !important;
-        height: 1rem !important;
+        width: 1rem;
+        height: 1rem;
     }
 
     .fi-header-heading {
-        font-size: 1.125rem !important;
-        line-height: 1.25 !important;
-        margin-bottom: 0.25rem !important;
+        font-size: 1.125rem;
+        line-height: 1.25;
+        margin-bottom: 0.25rem;
     }
 
     .fi-header-subheading {
-        margin-top: 0.25rem !important;
-        font-size: 0.75rem !important;
+        margin-top: 0.25rem;
+        font-size: 0.75rem;
     }
 
     .fi-section-header-heading {
-        font-size: 0.8125rem !important;
+        font-size: 0.8125rem;
     }
 
     .fi-section-header-description,
     .fi-ta-text,
     .fi-fo-field-label-content {
-        font-size: 0.75rem !important;
-        line-height: 1.35 !important;
+        font-size: 0.75rem;
+        line-height: 1.35;
     }
 
     .fi-btn,
@@ -948,157 +1021,160 @@
     .fi-btn.fi-size-sm,
     .fi-btn.fi-size-lg,
     .fi-btn.fi-size-xl {
-        min-height: 1.85rem !important;
-        padding: 0.32rem 0.6rem !important;
-        gap: 0.35rem !important;
-        font-size: 0.75rem !important;
-        line-height: 1.25 !important;
+        min-height: 1.85rem;
+        padding: 0.32rem 0.6rem;
+        gap: 0.35rem;
+        font-size: 0.75rem;
+        line-height: 1.25;
     }
 
     .fi-btn > .fi-icon,
     .fi-btn .fi-icon,
     .fi-btn-icon,
     .fi-btn-icon > .fi-icon {
-        width: 0.875rem !important;
-        height: 0.875rem !important;
+        width: 0.875rem;
+        height: 0.875rem;
     }
 
     .fi-icon-btn {
-        min-width: 1.75rem !important;
-        min-height: 1.75rem !important;
-        padding: 0.25rem !important;
+        min-width: var(--density-icon-btn);
+        min-height: var(--density-icon-btn);
+        padding: 0.25rem;
     }
 
     .fi-icon-btn > .fi-icon,
     .fi-icon-btn .fi-icon {
-        width: 1rem !important;
-        height: 1rem !important;
+        width: 1rem;
+        height: 1rem;
     }
 
     .fi-ta-header-toolbar,
     .fi-ta-header {
-        gap: 0.35rem !important;
-        padding: 0.5rem 0.65rem !important;
+        gap: 0.35rem;
+        padding: 0.5rem 0.65rem;
+    }
+
+    .fi-ta-header-toolbar > .fi-ta-search-field {
+        flex: 1 1 100%;
+        max-width: none;
     }
 
     .fi-ta-header-cell {
-        padding: 0.375rem 0.5rem !important;
-        font-size: 0.7rem !important;
-        line-height: 1.3 !important;
+        padding: 0.375rem 0.5rem;
+        font-size: 0.7rem;
+        line-height: 1.3;
     }
 
     .fi-ta-cell,
     .fi-ta-row td {
-        padding-top: 0.35rem !important;
-        padding-bottom: 0.35rem !important;
-        padding-left: 0.45rem !important;
-        padding-right: 0.45rem !important;
+        padding-top: 0.35rem;
+        padding-bottom: 0.35rem;
+        padding-left: 0.45rem;
+        padding-right: 0.45rem;
     }
 
     .fi-ta-actions {
-        gap: 0.25rem !important;
+        gap: var(--density-icon-gap);
     }
 
     .fi-ta-cell .fi-icon,
     .fi-ta-cell .fi-ta-icon,
     .fi-ta-actions .fi-icon {
-        width: 1rem !important;
-        height: 1rem !important;
+        width: 1rem;
+        height: 1rem;
     }
 
     .fi-checkbox-input,
     input[type='checkbox'] {
-        width: 0.875rem !important;
-        height: 0.875rem !important;
+        width: 0.875rem;
+        height: 0.875rem;
     }
 
     .fi-tabs,
     .fi-tabs-item {
-        padding: 0.3rem 0.6rem !important;
-        gap: 0.35rem !important;
-        font-size: 0.75rem !important;
+        padding: 0.3rem 0.6rem;
+        gap: 0.35rem;
+        font-size: 0.75rem;
     }
 
     .fi-input-wrp {
-        min-height: 1.9rem !important;
+        min-height: 1.9rem;
     }
 
     .fi-input,
     .fi-select-input {
-        min-height: 1.9rem !important;
-        padding: 0.25rem 0.5rem !important;
-        font-size: 0.75rem !important;
-        line-height: 1.3 !important;
+        min-height: 1.9rem;
+        padding: 0.25rem 0.5rem;
+        font-size: 0.75rem;
+        line-height: 1.3;
     }
 
     .fi-input-wrp-prefix,
     .fi-input-wrp-suffix {
-        gap: 0.35rem !important;
-        padding-inline: 0.5rem !important;
+        gap: 0.35rem;
+        padding-inline: 0.5rem;
     }
 
     .fi-badge {
-        padding: 0.1rem 0.35rem !important;
-        font-size: 0.7rem !important;
+        padding: 0.1rem 0.35rem;
+        font-size: 0.7rem;
     }
 
     .fi-dropdown-list-item {
-        padding: 0.3rem 0.5rem !important;
-        font-size: 0.75rem !important;
+        padding: 0.3rem 0.5rem;
+        font-size: 0.75rem;
     }
 
     .fi-dropdown-list-item .fi-icon {
-        width: 1rem !important;
-        height: 1rem !important;
+        width: 1rem;
+        height: 1rem;
     }
 
     .fi-small-stat-block {
-        padding: 0.375rem 0.625rem !important;
+        padding: 0.375rem 0.625rem;
     }
 
     .fi-wi-stats-overview-stat {
-        padding: 0.375rem 0.625rem !important;
+        padding: 0.375rem 0.625rem;
     }
 
     .fi-wi-stats-overview-stat-label {
-        font-size: 0.7rem !important;
+        font-size: 0.7rem;
     }
 
     .fi-wi-stats-overview-stat-value,
     .fi-wi-stats-overview-stat-placeholder {
-        font-size: 0.875rem !important;
+        font-size: 0.875rem;
     }
 
     .console-tools .fi-icon-btn > .fi-icon,
     .console-input-bar .fi-icon {
-        width: 0.95rem !important;
-        height: 0.95rem !important;
+        width: 0.95rem;
+        height: 0.95rem;
     }
-}
 
-@media (max-width: 640px) {
     .fi-sidebar-item-btn,
     .fi-sidebar-group-btn,
     .fi-sidebar-group-dropdown-trigger-btn {
-        min-height: 1.75rem !important;
-        padding: 0.375rem 0.5rem !important;
-        gap: 0.5rem !important;
-        font-size: 0.75rem !important;
+        min-height: 1.75rem;
+        padding: 0.375rem 0.5rem;
+        gap: 0.5rem;
+        font-size: 0.75rem;
     }
 
     .fi-sidebar-item-btn .fi-icon,
     .fi-sidebar-group-btn .fi-icon,
     .fi-sidebar-group-dropdown-trigger-btn .fi-icon {
-        width: 1rem !important;
-        height: 1rem !important;
+        width: 1rem;
+        height: 1rem;
     }
 
     .fi-breadcrumbs,
     .fi-link {
-        font-size: 0.7rem !important;
+        font-size: 0.7rem;
     }
 
     .fi-fo-field-wrp {
-        gap: 0.25rem !important;
+        gap: 0.25rem;
     }
 }

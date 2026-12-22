@@ -163,9 +163,10 @@ class Console extends Page
         return $this->filterVisibleWidgets($this->getWidgets());
     }
 
-    public function getColumns(): int
+    public function getColumns(): int|array
     {
-        return 2;
+        // Charts stack one per row on phones and pair up from tablet width.
+        return ['default' => 1, 'md' => 2];
     }
 
     #[On('console-status')]

@@ -1,11 +1,25 @@
 @import url('@xterm/xterm/css/xterm.css');
 
+/* Terminal and command bar share one border and radius so they read as a single panel. */
+.console-panel {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background-color: #e4e4e7;
+    color: #18181b;
+}
+
+.dark .console-panel {
+    background-color: #18181b;
+    color: #e4e4e7;
+}
+
 .console-wrapper {
     position: relative;
     overflow: hidden;
-    border: 1px solid var(--border);
-    border-bottom: 0;
-    border-radius: 4px 4px 0 0;
+    min-height: 0;
     background-color: #e4e4e7;
     color: #18181b;
 }
@@ -22,7 +36,8 @@
     right: 22px;
     z-index: 10;
     display: flex;
-    gap: 2px;
+    align-items: center;
+    gap: 4px;
     opacity: 0.5;
     transition: opacity 150ms;
 }
@@ -33,8 +48,6 @@
 }
 
 #terminal {
-    border-top-left-radius: 4px;
-    border-top-right-radius: 4px;
     overflow: hidden;
     background-color: #e4e4e7;
     color: #18181b;
@@ -58,22 +71,43 @@
 }
 
 .console-input-bar {
-    border: 1px solid #d4d4d8;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    min-height: 2rem;
+    padding-inline: 8px;
     border-top: 1px solid #d4d4d8;
-    border-radius: 0 0 4px 4px;
     background-color: #e4e4e7;
     color: #18181b;
 }
 
 .dark .console-input-bar {
-    border-color: #3f3f46;
     border-top-color: #3f3f46;
     background-color: #18181b;
     color: #e4e4e7;
 }
 
 #send-command {
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
     color: inherit;
+    font-size: 0.75rem;
+    line-height: 1.4;
+}
+
+#send-command:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+@media (min-width: 640px) {
+    #send-command {
+        font-size: 0.8125rem;
+    }
 }
 
 #send-command::placeholder {
@@ -119,6 +153,12 @@
     .console-tools {
         top: 4px;
         right: 18px;
+    }
+
+    .console-input-bar {
+        min-height: 1.75rem;
+        gap: 4px;
+        padding-inline: 6px;
     }
 
     .xterm .xterm-rows > div {
