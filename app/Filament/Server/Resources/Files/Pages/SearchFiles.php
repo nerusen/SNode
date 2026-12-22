@@ -53,6 +53,7 @@ class SearchFiles extends ListRecords
                     ->label(trans('server/file.name'))
                     ->searchable()
                     ->sortable()
+                    ->extraAttributes(['class' => 'fi-file-name'])
                     ->icon(fn (File $file) => $file->getIcon()),
                 BytesColumn::make('size')
                     ->label(trans('server/file.size'))

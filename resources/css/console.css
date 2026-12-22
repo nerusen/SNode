@@ -37,8 +37,8 @@
     z-index: 10;
     display: flex;
     align-items: center;
-    gap: 4px;
-    opacity: 0.5;
+    gap: 6px;
+    opacity: 1;
     transition: opacity 150ms;
 }
 
@@ -120,15 +120,41 @@
 }
 
 .console-tools .fi-icon-btn {
+    width: 2rem;
+    height: 2rem;
+    margin: 0;
+    padding: 0;
+    border: 1px solid #d4d4d8;
+    border-radius: var(--radius-md);
+    background-color: #fafafa;
     color: #27272a;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 6%);
+    transition: background-color 120ms, border-color 120ms, color 120ms;
+}
+
+.console-tools .fi-icon-btn:hover {
+    border-color: #a1a1aa;
+    background-color: #f4f4f5;
+    color: #18181b;
 }
 
 .console-tools .fi-icon-btn > .fi-icon {
+    width: 1rem;
+    height: 1rem;
     color: inherit;
 }
 
 .dark .console-tools .fi-icon-btn {
+    border-color: #3f3f46;
+    background-color: #27272a;
     color: #e4e4e7;
+    box-shadow: none;
+}
+
+.dark .console-tools .fi-icon-btn:hover {
+    border-color: #52525b;
+    background-color: #3f3f46;
+    color: #fafafa;
 }
 
 .dark .console-tools .fi-icon-btn > .fi-icon {
@@ -153,6 +179,12 @@
     .console-tools {
         top: 4px;
         right: 18px;
+        gap: 5px;
+    }
+
+    .console-tools .fi-icon-btn {
+        width: 1.75rem;
+        height: 1.75rem;
     }
 
     .console-input-bar {

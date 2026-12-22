@@ -1,13 +1,13 @@
-<div class="fi-small-stat-block grid w-full grid-flow-row gap-0.5 overflow-hidden rounded-md bg-white px-2.5 py-2 ring-1 ring-gray-200 dark:bg-gray-900 dark:ring-white/10 sm:px-3 sm:py-2.5">
+<div class="fi-small-stat-block grid w-full grid-flow-row content-center gap-1 overflow-hidden bg-white px-3 py-2.5 dark:bg-gray-900 sm:px-3.5 sm:py-3">
 @if ($isCopyable($value = $getValue()))
-    <span class="flex cursor-pointer flex-col gap-0.5" x-on:click="
+    <span class="flex min-w-0 cursor-pointer flex-col gap-1" x-on:click="
         navigator.clipboard.writeText(@js($value));
         $tooltip(@js($getCopyMessage($value)), {
         theme: $store.theme,
         timeout: 2000,
     })">
 @else
-    <span class="flex flex-col gap-0.5">
+    <span class="flex min-w-0 flex-col gap-1">
 @endif
         <span class="truncate text-[10px] font-medium uppercase leading-tight tracking-wider text-gray-500 dark:text-gray-400">
             {{ $getLabel() }}
