@@ -9,6 +9,7 @@
 /storage/logs/*
 /vendor
 .env
+deploy.ps1
 .env.*
 !.env.example
 .phpunit.result.cache
