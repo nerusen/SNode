@@ -1,5 +1,5 @@
 <div>
-    <div class="flex items-start gap-2 mb-6">
+    <div class="mb-3 flex items-start gap-2">
         <div class="flex-1">
             <x-filament::input.wrapper prefix="{{ trans('passkeys.name') }}" :valid="! $errors->has('name')">
                 <x-filament::input
@@ -21,8 +21,8 @@
 
     @if ($passkeys->isNotEmpty())
         <div>
-            <span class="font-bold text-sm">{{ trans('passkeys.passkeys') }}</span>
-            <ul class="space-y-4 mt-4">
+            <span class="text-sm font-medium text-foreground">{{ trans('passkeys.passkeys') }}</span>
+            <ul class="mt-2 space-y-2">
                 @foreach ($passkeys as $passkey)
                     <x-filament::fieldset>
                         <div class="flex items-center justify-between">

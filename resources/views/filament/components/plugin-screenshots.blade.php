@@ -24,7 +24,7 @@
                 type="button"
                 x-on:click="open({{ $index }})"
                 aria-label="{{ trans('admin/plugin.hub.screenshot', ['number' => $index + 1]) }}"
-                class="group relative shrink-0 snap-start overflow-hidden rounded-md ring-1 ring-gray-200 transition hover:ring-2 hover:ring-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-900 dark:ring-white/10 dark:hover:ring-gray-100 dark:focus-visible:ring-gray-100"
+                class="group relative shrink-0 snap-start overflow-hidden rounded-md border border-border transition hover:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
                 <img
                     src="{{ $url }}"
@@ -41,28 +41,28 @@
             x-show="current !== null"
             x-transition.opacity
             x-on:click.self="close()"
-            class="fixed inset-0 z-[100] flex items-center justify-center bg-gray-950/90 p-4 sm:p-10"
+            class="fixed inset-0 z-[100] flex items-center justify-center bg-background/90 p-4 backdrop-blur-sm"
             style="display: none"
         >
             <img
                 x-bind:src="current !== null ? screenshots[current] : ''"
                 alt=""
-                class="max-h-full max-w-full rounded-md object-contain shadow-lg"
+                class="max-h-full max-w-full rounded-lg object-contain shadow-xl"
             />
 
-            <button type="button" x-on:click="close()" class="absolute end-4 top-4 rounded-full bg-white/10 p-2 text-white hover:bg-white/20" aria-label="{{ trans('filament::components/modal.actions.close.label') }}">
-                <x-filament::icon icon="tabler-x" class="h-6 w-6" />
+            <button type="button" x-on:click="close()" class="absolute end-4 top-4 rounded-full bg-accent p-2 text-accent-foreground hover:bg-accent/80" aria-label="{{ trans('filament::components/modal.actions.close.label') }}">
+                <x-filament::icon icon="tabler-x" class="h-5 w-5" />
             </button>
 
             <template x-if="screenshots.length > 1">
                 <div>
-                    <button type="button" x-on:click="previous()" class="absolute start-4 top-1/2 -translate-y-1/2 rounded-full bg-white/10 p-2 text-white hover:bg-white/20" aria-label="{{ trans('admin/plugin.hub.previous_screenshot') }}">
-                        <x-filament::icon icon="tabler-chevron-left" class="h-6 w-6" />
+                    <button type="button" x-on:click="previous()" class="absolute start-4 top-1/2 -translate-y-1/2 rounded-full bg-accent p-2 text-accent-foreground hover:bg-accent/80" aria-label="{{ trans('admin/plugin.hub.previous_screenshot') }}">
+                        <x-filament::icon icon="tabler-chevron-left" class="h-5 w-5" />
                     </button>
-                    <button type="button" x-on:click="next()" class="absolute end-4 top-1/2 -translate-y-1/2 rounded-full bg-white/10 p-2 text-white hover:bg-white/20" aria-label="{{ trans('admin/plugin.hub.next_screenshot') }}">
-                        <x-filament::icon icon="tabler-chevron-right" class="h-6 w-6" />
+                    <button type="button" x-on:click="next()" class="absolute end-4 top-1/2 -translate-y-1/2 rounded-full bg-accent p-2 text-accent-foreground hover:bg-accent/80" aria-label="{{ trans('admin/plugin.hub.next_screenshot') }}">
+                        <x-filament::icon icon="tabler-chevron-right" class="h-5 w-5" />
                     </button>
-                    <div class="absolute bottom-4 start-1/2 -translate-x-1/2 rounded-full bg-white/10 px-3 py-1 text-sm text-white" x-text="(current + 1) + ' / ' + screenshots.length"></div>
+                    <div class="absolute bottom-4 start-1/2 -translate-x-1/2 rounded-full bg-accent px-3 py-1 text-xs text-accent-foreground" x-text="(current + 1) + ' / ' + screenshots.length"></div>
                 </div>
             </template>
         </div>

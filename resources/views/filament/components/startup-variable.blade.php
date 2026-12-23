@@ -20,7 +20,7 @@
         :attributes="\Filament\Support\prepare_inherited_attributes($getExtraAttributeBag())->class([
             'fi-fo-text-input overflow-hidden' => $type === \App\Enums\StartupVariableType::Text,
             'fi-fo-select' => $type === \App\Enums\StartupVariableType::Select,
-            'fi-fo-toggle p-1' => $type === \App\Enums\StartupVariableType::Toggle
+            'fi-fo-toggle p-0.5' => $type === \App\Enums\StartupVariableType::Toggle
         ])"
     >
         @if ($type === \App\Enums\StartupVariableType::Select)

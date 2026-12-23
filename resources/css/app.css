@@ -1,4 +1,4 @@
-@import url('https://fonts.bunny.net/css?family=inter:400,500,600,700|jetbrains-mono:400,500');
+@import url('https://fonts.bunny.net/css?family=inter:400,500,600,700|jetbrains-mono:400,500|instrument-serif:400,400i');
 @import 'tailwindcss';
 
 /* Required by all components */
@@ -32,6 +32,7 @@
 @theme inline {
     --font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --font-display: 'Instrument Serif', ui-serif, Georgia, serif;
     --color-background: var(--background);
     --color-foreground: var(--foreground);
     --color-card: var(--card);
@@ -47,6 +48,10 @@
     --color-accent: var(--accent);
     --color-accent-foreground: var(--accent-foreground);
     --color-destructive: var(--destructive);
+    --color-danger: var(--destructive);
+    --color-success: var(--success);
+    --color-warning: var(--warning);
+    --color-info: var(--info);
     --color-border: var(--border);
     --color-input: var(--input);
     --color-ring: var(--ring);
@@ -60,32 +65,35 @@
 
 :root {
     color-scheme: light;
-    --radius: 0.25rem;
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
+    --radius: 0.5rem;
+    --background: oklch(0.985 0.002 285);
+    --foreground: oklch(0.18 0.006 285);
     --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
+    --card-foreground: oklch(0.18 0.006 285);
     --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.42 0 0);
-    --accent: oklch(0.96 0 0);
-    --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.9 0 0);
-    --input: oklch(0.88 0 0);
-    --ring: oklch(0.55 0 0);
-    --density-font-body: 0.875rem;
+    --popover-foreground: oklch(0.18 0.006 285);
+    --primary: oklch(0.76 0.16 85);
+    --primary-foreground: oklch(0.18 0.02 85);
+    --secondary: oklch(0.96 0.003 285);
+    --secondary-foreground: oklch(0.22 0.006 285);
+    --muted: oklch(0.95 0.003 285);
+    --muted-foreground: oklch(0.48 0.01 285);
+    --accent: oklch(0.94 0.004 285);
+    --accent-foreground: oklch(0.22 0.006 285);
+    --success: oklch(0.56 0.15 145);
+    --warning: oklch(0.52 0.13 75);
+    --info: oklch(0.52 0.09 85);
+    --destructive: oklch(0.57 0.21 25);
+    --border: oklch(0.2 0.006 285 / 12%);
+    --input: oklch(0.2 0.006 285 / 16%);
+    --ring: oklch(0.68 0.16 85);
+    --density-font-body: 0.8125rem;
     --density-font-meta: 0.75rem;
-    --density-font-heading: 1.25rem;
+    --density-font-heading: 1.375rem;
     --density-control-height: 2rem;
-    --density-row-y: 0.5rem;
+    --density-row-y: 0.625rem;
     --density-row-x: 0.75rem;
-    --density-card-y: 0.75rem;
+    --density-card-y: 1rem;
     --density-card-x: 1rem;
     --density-gap: 0.75rem;
     --density-icon: 1rem;
@@ -106,31 +114,34 @@
 
 .dark {
     color-scheme: dark;
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.922 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.72 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.65 0 0);
-    --density-font-body: 0.875rem;
+    --background: oklch(0.16 0.004 285);
+    --foreground: oklch(0.965 0.004 285);
+    --card: oklch(0.205 0.006 285);
+    --card-foreground: oklch(0.965 0.004 285);
+    --popover: oklch(0.205 0.006 285);
+    --popover-foreground: oklch(0.965 0.004 285);
+    --primary: oklch(0.83 0.17 95);
+    --primary-foreground: oklch(0.18 0.02 95);
+    --secondary: oklch(0.26 0.008 285);
+    --secondary-foreground: oklch(0.965 0.004 285);
+    --muted: oklch(0.26 0.008 285);
+    --muted-foreground: oklch(0.63 0.01 285);
+    --accent: oklch(0.275 0.009 285);
+    --accent-foreground: oklch(0.965 0.004 285);
+    --success: oklch(0.72 0.17 145);
+    --warning: oklch(0.82 0.16 90);
+    --info: oklch(0.78 0.12 95);
+    --destructive: oklch(0.68 0.19 25);
+    --border: oklch(1 0 0 / 8%);
+    --input: oklch(1 0 0 / 12%);
+    --ring: oklch(0.83 0.17 95);
+    --density-font-body: 0.8125rem;
     --density-font-meta: 0.75rem;
-    --density-font-heading: 1.25rem;
+    --density-font-heading: 1.375rem;
     --density-control-height: 2rem;
-    --density-row-y: 0.5rem;
+    --density-row-y: 0.625rem;
     --density-row-x: 0.75rem;
-    --density-card-y: 0.75rem;
+    --density-card-y: 1rem;
     --density-card-x: 1rem;
     --density-gap: 0.75rem;
     --density-icon: 1rem;
@@ -155,13 +166,34 @@
     }
 
     body {
+        font-size: 0.8125rem;
         font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
         text-rendering: optimizeLegibility;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        font-size: inherit;
+        font-weight: inherit;
     }
 
     button:not(:disabled),
     [role='button']:not(:disabled) {
         cursor: pointer;
+    }
+
+    button:disabled,
+    [role='button']:disabled {
+        cursor: not-allowed;
+    }
+
+    ::selection {
+        background-color: color-mix(in oklab, var(--primary) 32%, transparent);
+        color: var(--foreground);
     }
 }
 
@@ -262,7 +294,14 @@
     .fi-sidebar-item-btn,
     .fi-sidebar-group-dropdown-trigger-btn,
     .fi-topbar-item-btn {
-        border-radius: var(--radius);
+        border-radius: var(--radius-md);
+    }
+
+    .fi-sidebar-nav,
+    .fi-sidebar-group-items {
+        display: flex;
+        flex-direction: column;
+        gap: 0.125rem;
     }
 
     .fi-sidebar-item.fi-active > .fi-sidebar-item-btn,
@@ -273,34 +312,37 @@
         color: var(--accent-foreground);
     }
 
-    /* Active item is a solid pill; the hover tint is too faint to read as the current page. */
     .fi-sidebar-item.fi-active > .fi-sidebar-item-btn {
-        background-color: var(--primary);
-        color: var(--primary-foreground);
+        background-color: color-mix(in oklab, var(--primary) 14%, transparent);
+        color: var(--foreground);
         font-weight: 500;
     }
 
     .fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-icon,
     .fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-sidebar-item-label {
-        color: var(--primary-foreground);
+        color: var(--foreground);
+    }
+
+    .fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-icon {
+        color: var(--primary);
     }
 
     .fi-sidebar-group-label {
         font-size: 0.6875rem;
         font-weight: 600;
-        letter-spacing: 0.06em;
+        letter-spacing: 0.04em;
         text-transform: uppercase;
         color: var(--muted-foreground);
     }
 
     .fi-topbar-item.fi-active .fi-topbar-item-btn {
-        background-color: var(--primary);
-        color: var(--primary-foreground);
+        background-color: color-mix(in oklab, var(--primary) 14%, transparent);
+        color: var(--foreground);
     }
 
     .fi-topbar-item.fi-active .fi-topbar-item-btn > .fi-icon,
     .fi-topbar-item.fi-active .fi-topbar-item-label {
-        color: var(--primary-foreground);
+        color: var(--foreground);
     }
 
     .fi-sidebar.fi-sidebar-open {
@@ -310,37 +352,44 @@
 
     .fi-header-heading,
     .fi-simple-header-heading {
-        font-weight: 600;
-        letter-spacing: -0.025em;
+        font-family: var(--font-display);
+        font-size: var(--density-font-heading);
+        font-style: italic;
+        font-weight: 400;
+        line-height: 1.2;
+        letter-spacing: -0.01em;
+        color: var(--foreground);
+    }
+
+    .fi-header-subheading,
+    .fi-simple-header-subheading {
+        color: var(--muted-foreground);
+    }
+
+    .fi-link {
+        color: color-mix(in oklab, var(--primary) 70%, var(--foreground));
     }
 
     .fi-btn {
-        border-radius: var(--radius);
+        min-height: var(--density-control-height);
+        border-radius: var(--radius-md);
         box-shadow: none;
     }
 
     .fi-btn.fi-color:not(.fi-outlined) {
-        background-color: var(--color-600);
-        color: var(--text);
+        border: 1px solid var(--border);
+        background-color: var(--background);
+        color: var(--foreground);
         box-shadow: none;
     }
 
     .fi-btn.fi-color:not(.fi-outlined):hover {
-        background-color: var(--color-700);
-        color: var(--text);
-    }
-
-    .dark .fi-btn.fi-color:not(.fi-outlined) {
-        background-color: var(--color-600);
-        color: var(--dark-text);
-    }
-
-    .dark .fi-btn.fi-color:not(.fi-outlined):hover {
-        background-color: var(--color-500);
-        color: var(--dark-text);
+        background-color: var(--accent);
+        color: var(--accent-foreground);
     }
 
     .fi-btn.fi-color-primary:not(.fi-outlined) {
+        border-color: transparent;
         background-color: var(--primary);
         color: var(--primary-foreground);
     }
@@ -350,14 +399,36 @@
         color: var(--primary-foreground);
     }
 
-    .dark .fi-btn.fi-color-primary:not(.fi-outlined) {
-        background-color: var(--primary);
-        color: var(--primary-foreground);
+    .fi-btn.fi-color-success:not(.fi-outlined),
+    .fi-btn.fi-color-warning:not(.fi-outlined),
+    .fi-btn.fi-color-info:not(.fi-outlined),
+    .fi-btn.fi-color-danger:not(.fi-outlined) {
+        border: 1px solid color-mix(in oklab, currentColor 32%, transparent);
+        background-color: color-mix(in oklab, currentColor 12%, transparent);
+        box-shadow: none;
     }
 
-    .dark .fi-btn.fi-color-primary:not(.fi-outlined):hover {
-        background-color: color-mix(in oklab, var(--primary) 88%, var(--background));
-        color: var(--primary-foreground);
+    .fi-btn.fi-color-success:not(.fi-outlined) {
+        color: var(--success);
+    }
+
+    .fi-btn.fi-color-warning:not(.fi-outlined) {
+        color: var(--warning);
+    }
+
+    .fi-btn.fi-color-info:not(.fi-outlined) {
+        color: var(--info);
+    }
+
+    .fi-btn.fi-color-danger:not(.fi-outlined) {
+        color: var(--destructive);
+    }
+
+    .fi-btn.fi-color-success:not(.fi-outlined):hover,
+    .fi-btn.fi-color-warning:not(.fi-outlined):hover,
+    .fi-btn.fi-color-info:not(.fi-outlined):hover,
+    .fi-btn.fi-color-danger:not(.fi-outlined):hover {
+        background-color: color-mix(in oklab, currentColor 18%, transparent);
     }
 
     .fi-btn.fi-outlined:not(.fi-color),
@@ -375,16 +446,29 @@
     }
 
     .fi-btn.fi-outlined.fi-color {
-        border: 1px solid color-mix(in oklab, var(--color-600) 35%, var(--border));
+        border: 1px solid color-mix(in oklab, currentColor 32%, var(--border));
         background-color: transparent;
-        color: var(--text);
         box-shadow: none;
     }
 
-    .dark .fi-btn.fi-outlined.fi-color {
-        border-color: color-mix(in oklab, var(--color-400) 40%, var(--border));
-        background-color: transparent;
-        color: var(--dark-text);
+    .fi-btn.fi-outlined.fi-color.fi-color-primary {
+        color: color-mix(in oklab, var(--primary) 70%, var(--foreground));
+    }
+
+    .fi-btn.fi-outlined.fi-color.fi-color-success {
+        color: var(--success);
+    }
+
+    .fi-btn.fi-outlined.fi-color.fi-color-warning {
+        color: var(--warning);
+    }
+
+    .fi-btn.fi-outlined.fi-color.fi-color-info {
+        color: var(--info);
+    }
+
+    .fi-btn.fi-outlined.fi-color.fi-color-danger {
+        color: var(--destructive);
     }
 
     .dark .fi-btn.fi-outlined:not(.fi-color),
@@ -401,7 +485,36 @@
     }
 
     .fi-icon-btn {
-        border-radius: var(--radius);
+        border-radius: var(--radius-md);
+    }
+
+    .fi-icon-btn.fi-color-primary {
+        color: color-mix(in oklab, var(--primary) 70%, var(--foreground));
+    }
+
+    .fi-icon-btn.fi-color-success {
+        color: var(--success);
+    }
+
+    .fi-icon-btn.fi-color-warning {
+        color: var(--warning);
+    }
+
+    .fi-icon-btn.fi-color-info {
+        color: var(--info);
+    }
+
+    .fi-icon-btn.fi-color-danger {
+        color: var(--destructive);
+    }
+
+    .fi-icon-btn.fi-color-gray {
+        color: var(--muted-foreground);
+    }
+
+    .fi-icon-btn:hover {
+        background-color: var(--accent);
+        color: var(--accent-foreground);
     }
 
     .fi-btn:focus-visible,
@@ -416,34 +529,65 @@
     }
 
     .fi-input-wrp {
-        border: 1px solid var(--input);
-        border-radius: var(--radius);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
         background-color: var(--background);
         box-shadow: none;
     }
 
     .fi-input-wrp:not(.fi-disabled):focus-within {
         border-color: var(--ring);
-        box-shadow: 0 0 0 2px color-mix(in oklab, var(--ring) 22%, transparent);
+        box-shadow: 0 0 0 2px color-mix(in oklab, var(--ring) 42%, transparent);
     }
 
     .fi-input-wrp.fi-invalid {
-        border-color: var(--danger-600);
+        border-color: var(--destructive);
     }
 
     .fi-badge {
-        border: 1px solid var(--border);
-        border-radius: var(--radius);
+        border: 0;
+        border-radius: 9999px;
+        padding: 0.125rem 0.5rem;
+        font-size: 0.75rem;
+        font-weight: 500;
+        line-height: 1.3;
         box-shadow: none;
     }
 
-    .fi-badge.fi-color {
-        border-color: color-mix(in oklab, currentColor 25%, transparent);
+    .fi-badge.fi-color-primary {
+        background-color: color-mix(in oklab, var(--primary) 14%, transparent);
+        color: color-mix(in oklab, var(--primary) 72%, var(--foreground));
+    }
+
+    .fi-badge.fi-color-success {
+        background-color: color-mix(in oklab, var(--success) 14%, transparent);
+        color: var(--success);
+    }
+
+    .fi-badge.fi-color-warning {
+        background-color: color-mix(in oklab, var(--warning) 14%, transparent);
+        color: var(--warning);
+    }
+
+    .fi-badge.fi-color-info {
+        background-color: color-mix(in oklab, var(--info) 14%, transparent);
+        color: var(--info);
+    }
+
+    .fi-badge.fi-color-danger {
+        background-color: color-mix(in oklab, var(--destructive) 14%, transparent);
+        color: var(--destructive);
+    }
+
+    .fi-badge.fi-color-gray {
+        background-color: var(--muted);
+        color: var(--muted-foreground);
     }
 
     .fi-ta-ctn {
         overflow: hidden;
         border-color: var(--border);
+        border-radius: var(--radius);
         box-shadow: none;
     }
 
@@ -464,23 +608,31 @@
         font-weight: 500;
     }
 
+    .fi-ta-table > thead {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        background-color: var(--card);
+    }
+
     .fi-ta-table > thead > tr,
     .fi-ta-table > tfoot {
-        background-color: var(--muted);
+        background-color: var(--card);
     }
 
     .fi-ta-row.fi-striped {
-        background-color: color-mix(in oklab, var(--muted) 55%, transparent);
+        background-color: transparent;
     }
 
+    .fi-ta-row:hover,
     .fi-ta-row.fi-clickable:hover,
     .fi-ta-row.fi-selected {
-        background-color: var(--accent);
+        background-color: color-mix(in oklab, var(--accent) 40%, transparent);
     }
 
     .fi-pagination-item,
     .fi-pagination-item-btn {
-        border-radius: var(--radius);
+        border-radius: var(--radius-md);
     }
 
     .fi-pagination-item.fi-active .fi-pagination-item-btn {
@@ -512,14 +664,28 @@
 
     .fi-no-notification:not(.fi-inline).fi-color,
     .fi-callout.fi-color {
-        border-color: color-mix(in oklab, var(--color-500) 35%, var(--border));
-        background-color: color-mix(in oklab, var(--card) 92%, var(--color-400));
+        border-color: color-mix(in oklab, currentColor 32%, var(--border));
+        background-color: color-mix(in oklab, currentColor 12%, var(--card));
     }
 
-    .dark .fi-no-notification:not(.fi-inline).fi-color,
-    .dark .fi-callout.fi-color {
-        border-color: color-mix(in oklab, var(--color-400) 35%, var(--border));
-        background-color: color-mix(in oklab, var(--card) 88%, var(--color-400));
+    .fi-callout.fi-color-success,
+    .fi-no-notification:not(.fi-inline).fi-color-success {
+        color: var(--success);
+    }
+
+    .fi-callout.fi-color-warning,
+    .fi-no-notification:not(.fi-inline).fi-color-warning {
+        color: var(--warning);
+    }
+
+    .fi-callout.fi-color-danger,
+    .fi-no-notification:not(.fi-inline).fi-color-danger {
+        color: var(--destructive);
+    }
+
+    .fi-callout.fi-color-info,
+    .fi-no-notification:not(.fi-inline).fi-color-info {
+        color: var(--info);
     }
 
     .fi-modal-window,
@@ -560,16 +726,16 @@
     :root,
     .dark {
         --density-font-body: 0.8125rem;
-        --density-font-meta: 0.6875rem;
-        --density-font-heading: 1.125rem;
-        --density-control-height: 1.875rem;
-        --density-row-y: 0.375rem;
+        --density-font-meta: 0.75rem;
+        --density-font-heading: 1.375rem;
+        --density-control-height: 2rem;
+        --density-row-y: 0.5rem;
         --density-row-x: 0.625rem;
-        --density-card-y: 0.5rem;
+        --density-card-y: 0.75rem;
         --density-card-x: 0.75rem;
         --density-gap: 0.5rem;
-        --density-icon: 0.875rem;
-        --density-icon-btn: 1.875rem;
+        --density-icon: 1rem;
+        --density-icon-btn: 2rem;
         --density-icon-gap: 0.375rem;
     }
 }
@@ -577,30 +743,41 @@
 @layer components {
     .fi-header-heading {
         font-size: var(--density-font-heading);
-        line-height: 1.3;
+        line-height: 1.2;
     }
 
     .fi-header-subheading {
-        margin-top: 0.375rem;
-        font-size: var(--density-font-body);
+        margin-top: 0.25rem;
+        font-size: 0.8125rem;
     }
 
     .fi-simple-header-heading {
-        font-size: 1.25rem;
+        font-size: var(--density-font-heading);
+        line-height: 1.2;
     }
 
     .fi-breadcrumbs {
-        margin-bottom: 0.375rem;
+        margin-bottom: 0.25rem;
         font-size: var(--density-font-meta);
     }
 
     .fi-page-header-main-ctn {
-        gap-y: 1rem;
-        padding-block: 1rem;
+        gap-y: var(--density-gap);
+        padding-block: 0.75rem;
+    }
+
+    .fi-header-actions-ctn {
+        margin-inline-start: auto;
+        flex-shrink: 0;
+    }
+
+    .fi-header-actions-ctn > .fi-ac {
+        flex-wrap: wrap;
+        justify-content: flex-end;
     }
 
     .fi-page-content {
-        gap-y: 1rem;
+        gap-y: var(--density-gap);
     }
 
     /* Filament grids carry no gap of their own, so every Bento grid reads as one block. */
@@ -701,18 +878,20 @@
     /* Files page action bar: labelled neutral buttons that wrap instead of crowding. */
     .fi-files-page .fi-header-actions-ctn > .fi-ac {
         gap: 0.5rem;
-        justify-content: flex-start;
+        row-gap: 0.5rem;
+        justify-content: flex-end;
     }
 
     .fi-files-page .fi-file-action.fi-btn {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 0.375rem;
-        min-height: 1.875rem;
-        padding: 0.375rem 0.625rem;
+        gap: 0;
+        width: 2rem;
+        min-height: 2rem;
+        padding: 0;
         border: 1px solid var(--border);
-        border-radius: var(--radius);
+        border-radius: var(--radius-md);
         background-color: var(--background);
         color: var(--foreground);
         font-size: 0.75rem;
@@ -720,6 +899,15 @@
         line-height: 1;
         white-space: nowrap;
         box-shadow: none;
+    }
+
+    .fi-files-page .fi-file-action .fi-btn-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
     }
 
     .fi-files-page .fi-file-action.fi-btn:hover {
@@ -765,7 +953,7 @@
     }
 
     .fi-badge {
-        padding: 0.125rem 0.375rem;
+        padding: 0.125rem 0.5rem;
         font-size: var(--density-font-meta);
         line-height: 1.3;
     }
@@ -783,7 +971,8 @@
     }
 
     .fi-section-header-heading {
-        font-size: var(--density-font-body);
+        font-size: 0.875rem;
+        font-weight: 500;
         line-height: 1.35;
     }
 
@@ -812,7 +1001,7 @@
     }
 
     .fi-ta-cell {
-        padding-block: var(--density-row-y);
+        padding: var(--density-row-y) var(--density-row-x);
     }
 
     .fi-ta-cell:has(.fi-ta-actions),
@@ -824,12 +1013,14 @@
 
     .fi-ta-text {
         font-size: var(--density-font-body);
-        line-height: 1.35;
+        line-height: 1.4;
     }
 
     .fi-ta-header-cell {
-        padding-block: 0.375rem;
+        padding-block: 0.5rem;
         font-size: var(--density-font-meta);
+        color: var(--muted-foreground);
+        font-weight: 500;
     }
 
     .fi-ta-header-toolbar {
@@ -926,7 +1117,7 @@
         }
 
         .fi-header-heading {
-            font-size: 1.125rem;
+            font-size: 1.375rem;
         }
 
         .fi-header-subheading {
@@ -934,7 +1125,7 @@
         }
 
         .fi-simple-header-heading {
-            font-size: 1.125rem;
+            font-size: 1.375rem;
         }
 
         .fi-page-header-main-ctn {
@@ -943,7 +1134,7 @@
         }
 
         .fi-page-content {
-            gap-y: 0.75rem;
+            gap-y: 0.5rem;
         }
 
         .fi-wi {
@@ -952,7 +1143,7 @@
 
         .fi-btn.fi-size-lg,
         .fi-btn.fi-size-xl {
-            min-height: 1.875rem;
+            min-height: 2rem;
             padding: 0.375rem 0.625rem;
             font-size: 0.75rem;
         }
@@ -968,19 +1159,19 @@
         }
 
         .fi-wi-stats-overview-stat {
-            padding: 0.375rem 0.625rem;
+            padding: 0.75rem;
         }
 
         .fi-wi-stats-overview-stat-value,
         .fi-wi-stats-overview-stat-placeholder {
-            font-size: 0.875rem;
+            font-size: 1rem;
         }
 
         .fi-ta-cell:has(.fi-ta-actions),
         .fi-ta-cell:has(.fi-ta-record-checkbox),
         .fi-ta-selection-cell,
         .fi-ta-group-selection-cell {
-            padding: 0.375rem 0.5rem;
+            padding: 0.5rem 0.625rem;
         }
 
         .fi-ta-header-toolbar {
@@ -1011,7 +1202,7 @@
 
     .fi-page,
     .fi-page-content {
-        gap: 0.625rem;
+        gap: 0.5rem;
     }
 
     .fi-page-header-main-ctn {
@@ -1022,7 +1213,7 @@
     .fi-section-content,
     .fi-section-header,
     .fi-section-footer {
-        padding: 0.5rem 0.75rem;
+        padding: 0.75rem;
     }
 
     .fi-topbar {
@@ -1042,8 +1233,8 @@
     }
 
     .fi-header-heading {
-        font-size: 1.125rem;
-        line-height: 1.25;
+        font-size: 1.375rem;
+        line-height: 1.2;
         margin-bottom: 0.25rem;
     }
 
@@ -1068,9 +1259,9 @@
     .fi-btn.fi-size-sm,
     .fi-btn.fi-size-lg,
     .fi-btn.fi-size-xl {
-        min-height: 1.85rem;
-        padding: 0.32rem 0.6rem;
-        gap: 0.35rem;
+        min-height: 2rem;
+        padding: 0.375rem 0.625rem;
+        gap: 0.375rem;
         font-size: 0.75rem;
         line-height: 1.25;
     }
@@ -1079,8 +1270,8 @@
     .fi-btn .fi-icon,
     .fi-btn-icon,
     .fi-btn-icon > .fi-icon {
-        width: 0.875rem;
-        height: 0.875rem;
+        width: 1rem;
+        height: 1rem;
     }
 
     .fi-icon-btn {
@@ -1107,17 +1298,14 @@
     }
 
     .fi-ta-header-cell {
-        padding: 0.375rem 0.5rem;
-        font-size: 0.7rem;
+        padding: 0.5rem 0.625rem;
+        font-size: 0.75rem;
         line-height: 1.3;
     }
 
     .fi-ta-cell,
     .fi-ta-row td {
-        padding-top: 0.35rem;
-        padding-bottom: 0.35rem;
-        padding-left: 0.45rem;
-        padding-right: 0.45rem;
+        padding: 0.5rem 0.625rem;
     }
 
     .fi-ta-actions {
@@ -1145,14 +1333,14 @@
     }
 
     .fi-input-wrp {
-        min-height: 1.9rem;
+        min-height: 2rem;
     }
 
     .fi-input,
     .fi-select-input {
-        min-height: 1.9rem;
+        min-height: 2rem;
         padding: 0.25rem 0.5rem;
-        font-size: 0.75rem;
+        font-size: 0.8125rem;
         line-height: 1.3;
     }
 
@@ -1163,8 +1351,8 @@
     }
 
     .fi-badge {
-        padding: 0.1rem 0.35rem;
-        font-size: 0.7rem;
+        padding: 0.125rem 0.5rem;
+        font-size: 0.75rem;
     }
 
     .fi-dropdown-list-item {
@@ -1178,20 +1366,20 @@
     }
 
     .fi-small-stat-block {
-        padding: 0.375rem 0.625rem;
+        padding: 0.75rem;
     }
 
     .fi-wi-stats-overview-stat {
-        padding: 0.375rem 0.625rem;
+        padding: 0.75rem;
     }
 
     .fi-wi-stats-overview-stat-label {
-        font-size: 0.7rem;
+        font-size: 0.75rem;
     }
 
     .fi-wi-stats-overview-stat-value,
     .fi-wi-stats-overview-stat-placeholder {
-        font-size: 0.875rem;
+        font-size: 1rem;
     }
 
     .console-tools .fi-icon-btn > .fi-icon,
@@ -1203,10 +1391,10 @@
     .fi-sidebar-item-btn,
     .fi-sidebar-group-btn,
     .fi-sidebar-group-dropdown-trigger-btn {
-        min-height: 1.75rem;
+        min-height: 2rem;
         padding: 0.375rem 0.5rem;
         gap: 0.5rem;
-        font-size: 0.75rem;
+        font-size: 0.8125rem;
     }
 
     .fi-sidebar-item-btn .fi-icon,
@@ -1273,6 +1461,7 @@
 
 .fi-console-page .fi-wi-stats-overview .fi-section-content.fi-grid {
     gap: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     overflow: hidden;
     border-top: 1px solid var(--border);
     border-left: 1px solid var(--border);
@@ -1283,7 +1472,7 @@
 .fi-console-page .fi-wi-stats-overview .fi-small-stat-block {
     width: 100%;
     height: 100%;
-    padding: 0.625rem 0.75rem;
+    padding: 0.75rem;
     border: 0;
     border-inline-end: 1px solid var(--border);
     border-bottom: 1px solid var(--border);
@@ -1349,4 +1538,140 @@
     .fi-topbar {
         padding-inline: 0.75rem;
     }
+}
+
+@layer components {
+    .fi-simple-header-heading,
+    .fi-header-heading {
+        font-family: var(--font-display);
+        font-style: italic;
+        font-weight: 400;
+    }
+
+    .fi-icon-btn {
+        width: var(--density-icon-btn);
+        height: var(--density-icon-btn);
+    }
+
+    .fi-input,
+    .fi-select-input {
+        font-size: var(--density-font-body);
+    }
+
+    .status-dot {
+        display: inline-block;
+        flex-shrink: 0;
+        width: 0.375rem;
+        height: 0.375rem;
+        border-radius: 9999px;
+        background-color: var(--muted-foreground);
+    }
+
+    .status-dot-primary,
+    .status-dot-warning,
+    .status-dot-info {
+        background-color: var(--primary);
+    }
+
+    .status-dot-success {
+        background-color: var(--success);
+    }
+
+    .status-dot-danger {
+        background-color: var(--destructive);
+    }
+
+    .status-dot-muted {
+        background-color: var(--muted-foreground);
+    }
+
+    .fi-files-page .fi-ta-table th:nth-child(3),
+    .fi-files-page .fi-ta-table td:nth-child(3),
+    .fi-files-page .fi-ta-table th:nth-child(4),
+    .fi-files-page .fi-ta-table td:nth-child(4) {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .fi-console-page .fi-wi-stats-overview .fi-section-content.fi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .fi-console-page .fi-wi-stats-overview .fi-small-stat-block {
+        padding: 0.75rem;
+    }
+
+    progress {
+        appearance: none;
+        width: 100%;
+        height: 0.375rem;
+        overflow: hidden;
+        border: 0;
+        border-radius: 9999px;
+        background-color: var(--muted);
+    }
+
+    progress::-webkit-progress-bar {
+        background-color: var(--muted);
+    }
+
+    progress::-webkit-progress-value {
+        border-radius: 9999px;
+        background-color: var(--primary);
+    }
+
+    progress::-moz-progress-bar {
+        border-radius: 9999px;
+        background-color: var(--primary);
+    }
+}
+
+@media (min-width: 640px) {
+    .fi-console-page .fi-wi-stats-overview .fi-section-content.fi-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    .fi-console-page .fi-wi-stats-overview .fi-small-stat-block {
+        padding: 0.75rem 0.875rem;
+    }
+}
+
+@media (max-width: 639px) {
+    .fi-console-page .fi-header-actions-ctn,
+    .fi-console-page .fi-header-actions-ctn > .fi-ac,
+    .fi-console-page .fi-header-actions-ctn .fi-btn-group {
+        width: 100%;
+    }
+
+    .fi-console-page .fi-header-actions-ctn > .fi-ac {
+        justify-content: stretch;
+    }
+
+    .fi-console-page .fi-header-actions-ctn .fi-btn-group > .fi-btn {
+        flex: 1 1 0;
+        min-width: 0;
+        padding-inline: 0.5rem;
+        overflow: hidden;
+    }
+
+    .fi-console-page .fi-header-actions-ctn .fi-btn-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    .fi-console-page .fi-header-actions-ctn .fi-btn > .fi-icon {
+        margin: 0;
+    }
+}
+
+.fi-files-page .fi-ta-table th:nth-child(3),
+.fi-files-page .fi-ta-table td:nth-child(3),
+.fi-files-page .fi-ta-table th:nth-child(4),
+.fi-files-page .fi-ta-table td:nth-child(4) {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
 }

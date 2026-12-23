@@ -2,31 +2,30 @@
 
 /* Terminal and command bar share one border and radius so they read as a single panel. */
 .console-panel {
+    --console-bg: oklch(0.975 0.002 285);
+    --console-fg: oklch(0.18 0.006 285);
     display: flex;
     flex-direction: column;
     overflow: hidden;
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    background-color: #e4e4e7;
-    color: #18181b;
+    background-color: var(--console-bg);
+    color: var(--console-fg);
 }
 
 .dark .console-panel {
-    background-color: #18181b;
-    color: #e4e4e7;
+    --console-bg: oklch(0.145 0.004 285);
+    --console-fg: oklch(0.94 0.004 285);
+    background-color: var(--console-bg);
+    color: var(--console-fg);
 }
 
 .console-wrapper {
     position: relative;
     overflow: hidden;
     min-height: 0;
-    background-color: #e4e4e7;
-    color: #18181b;
-}
-
-.dark .console-wrapper {
-    background-color: #18181b;
-    color: #e4e4e7;
+    background-color: var(--console-bg);
+    color: var(--console-fg);
 }
 
 /* Copy / download buttons over the top right corner, clear of the scrollbar. */
@@ -49,25 +48,14 @@
 
 #terminal {
     overflow: hidden;
-    background-color: #e4e4e7;
-    color: #18181b;
-}
-
-.dark #terminal {
-    background-color: #18181b;
-    color: #e4e4e7;
+    background-color: var(--console-bg);
+    color: var(--console-fg);
 }
 
 .xterm,
 .xterm .xterm-viewport,
 .xterm .xterm-screen {
-    background-color: #e4e4e7 !important;
-}
-
-.dark .xterm,
-.dark .xterm .xterm-viewport,
-.dark .xterm .xterm-screen {
-    background-color: #18181b !important;
+    background-color: var(--console-bg) !important;
 }
 
 .console-input-bar {
@@ -77,15 +65,14 @@
     width: 100%;
     min-height: 2rem;
     padding-inline: 8px;
-    border-top: 1px solid #d4d4d8;
-    background-color: #e4e4e7;
-    color: #18181b;
+    border-top: 1px solid var(--border);
+    background-color: var(--console-bg);
+    color: var(--console-fg);
 }
 
-.dark .console-input-bar {
-    border-top-color: #3f3f46;
-    background-color: #18181b;
-    color: #e4e4e7;
+.console-input-bar:focus-within {
+    border-top-color: var(--ring);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ring) 45%, transparent);
 }
 
 #send-command {
@@ -111,12 +98,8 @@
 }
 
 #send-command::placeholder {
-    color: #52525b;
+    color: var(--muted-foreground);
     opacity: 1;
-}
-
-.dark #send-command::placeholder {
-    color: #a1a1aa;
 }
 
 .console-tools .fi-icon-btn {
@@ -124,40 +107,28 @@
     height: 2rem;
     margin: 0;
     padding: 0;
-    border: 1px solid #d4d4d8;
+    border: 1px solid var(--border);
     border-radius: var(--radius-md);
-    background-color: #fafafa;
-    color: #27272a;
-    box-shadow: 0 1px 2px rgb(0 0 0 / 6%);
+    background-color: var(--card);
+    color: var(--foreground);
+    box-shadow: none;
     transition: background-color 120ms, border-color 120ms, color 120ms;
 }
 
 .console-tools .fi-icon-btn:hover {
-    border-color: #a1a1aa;
-    background-color: #f4f4f5;
-    color: #18181b;
+    border-color: color-mix(in oklab, var(--primary) 45%, var(--border));
+    background-color: var(--accent);
+    color: var(--accent-foreground);
+}
+
+.console-tools .fi-icon-btn:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
 }
 
 .console-tools .fi-icon-btn > .fi-icon {
     width: 1rem;
     height: 1rem;
-    color: inherit;
-}
-
-.dark .console-tools .fi-icon-btn {
-    border-color: #3f3f46;
-    background-color: #27272a;
-    color: #e4e4e7;
-    box-shadow: none;
-}
-
-.dark .console-tools .fi-icon-btn:hover {
-    border-color: #52525b;
-    background-color: #3f3f46;
-    color: #fafafa;
-}
-
-.dark .console-tools .fi-icon-btn > .fi-icon {
     color: inherit;
 }
 
@@ -188,7 +159,7 @@
     }
 
     .console-input-bar {
-        min-height: 1.75rem;
+        min-height: 2rem;
         gap: 4px;
         padding-inline: 6px;
     }

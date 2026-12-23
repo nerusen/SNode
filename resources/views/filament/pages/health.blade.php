@@ -1,16 +1,39 @@
-<x-filament-panels::page>
+@php
+    $lastRanTone = $lastRanAt && $lastRanAt->diffInMinutes() > 5 ? 'danger' : 'muted';
+@endphp
+
+<x-filament-panels::page class="fi-health-page">
     @if (count($checkResults?->storedCheckResults ?? []))
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-6 mb-4">
+        <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-3">
             @foreach ($checkResults->storedCheckResults as $result)
-                <div class="flex items-start gap-2 overflow-hidden rounded-md bg-white px-3 py-2.5 ring-1 ring-gray-200 dark:bg-gray-900 dark:ring-white/10 sm:gap-3 sm:px-4 sm:py-5">
-                    <div class="flex justify-center items-center rounded-full p-1.5 {{ $this->backgroundColor($result->status) }}">
-                        <x-filament::icon icon="{{ $this->icon($result->status) }}" class="h-4 w-4 sm:h-6 sm:w-6 {{ $this->iconColor($result->status) }}" />
+                @php
+                    $resultStatus = $result->status;
+                    $tone = match ($resultStatus) {
+                        'ok' => 'success',
+                        'warning' => 'warning',
+                        'skipped' => 'info',
+                        'failed', 'crashed' => 'danger',
+                        default => 'muted',
+                    };
+                @endphp
+
+                <div class="flex items-start gap-2 rounded-lg border border-border bg-card p-3 text-card-foreground sm:p-4">
+                    <div @class([
+                        'flex shrink-0 items-center justify-center rounded-full p-1.5',
+                        'bg-success/15 text-success' => $tone === 'success',
+                        'bg-warning/15 text-warning' => $tone === 'warning',
+                        'bg-info/15 text-info' => $tone === 'info',
+                        'bg-destructive/15 text-destructive' => $tone === 'danger',
+                        'bg-muted text-muted-foreground' => $tone === 'muted',
+                    ])>
+                        <x-filament::icon icon="{{ $this->icon($resultStatus) }}" class="h-4 w-4" />
                     </div>
-                    <div>
-                        <dd class="font-semibold text-sm text-gray-900 dark:text-white sm:text-xl">
+
+                    <div class="min-w-0 flex-1">
+                        <dd class="truncate text-sm font-medium text-foreground">
                             {{ trans('admin/health.results.' . preg_replace('/\s+/', '', mb_strtolower($result->label)) . '.label') }}
                         </dd>
-                        <dt class="text-xs font-medium text-gray-600 dark:text-gray-300 sm:text-sm">
+                        <dt class="mt-0.5 text-xs text-muted-foreground">
                             @if (!empty($result->notificationMessage))
                                 {{ $result->notificationMessage }}
                             @else
@@ -18,13 +41,28 @@
                             @endif
                         </dt>
                     </div>
+
+                    <span @class([
+                        'shrink-0 rounded-full px-2 py-0.5 text-xs font-medium',
+                        'bg-success/15 text-success' => $tone === 'success',
+                        'bg-warning/15 text-warning' => $tone === 'warning',
+                        'bg-info/15 text-info' => $tone === 'info',
+                        'bg-destructive/15 text-destructive' => $tone === 'danger',
+                        'bg-muted text-muted-foreground' => $tone === 'muted',
+                    ])>
+                        {{ ucfirst((string) $resultStatus) }}
+                    </span>
                 </div>
             @endforeach
         </div>
     @endif
 
     @if ($lastRanAt)
-        <div class="text-xs text-center font-medium sm:text-base {{ $lastRanAt->diffInMinutes() > 5 ? 'text-red-500 dark:text-red-400' : 'text-gray-400 dark:text-gray-200' }}">
+        <div @class([
+            'mt-3 text-center text-xs font-medium',
+            'text-destructive' => $lastRanTone === 'danger',
+            'text-muted-foreground' => $lastRanTone === 'muted',
+        ])>
             {{ trans('admin/health.checked', ['time' => $lastRanAt->diffForHumans()]) }}
         </div>
     @endif

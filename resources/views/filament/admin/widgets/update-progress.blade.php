@@ -53,48 +53,48 @@
                 </template>
             </x-slot>
 
-            <div class="flex flex-col gap-4">
+            <div class="flex flex-col gap-3">
                 <p
-                    class="text-sm font-medium"
+                    class="text-sm font-medium text-foreground"
                     x-text="headline"
                     x-bind:class="{
-                        'text-success-600 dark:text-success-400': status?.state === 'succeeded',
-                        'text-danger-600 dark:text-danger-400': ['failed', 'rollback_failed'].includes(status?.state),
+                        'text-success': status?.state === 'succeeded',
+                        'text-destructive': ['failed', 'rollback_failed'].includes(status?.state),
                     }"
                 ></p>
 
                 <template x-if="status?.message">
-                    <p class="text-sm text-danger-600 dark:text-danger-400 whitespace-pre-line" x-text="status.message"></p>
+                    <p class="whitespace-pre-line text-sm text-destructive" x-text="status.message"></p>
                 </template>
 
                 <ol class="flex flex-col gap-1 text-sm">
                     <template x-for="(label, step) in steps" x-bind:key="step">
                         <li class="flex items-center gap-2">
                             <span class="inline-flex w-4 justify-center" x-show="stepState(step) === 'done'">
-                                <x-filament::icon icon="tabler-circle-check" class="h-4 w-4 text-success-500" />
+                                <x-filament::icon icon="tabler-circle-check" class="h-4 w-4 text-success" />
                             </span>
                             <span class="inline-flex w-4 justify-center" x-show="stepState(step) === 'running'">
-                                <x-filament::loading-indicator class="h-4 w-4 text-gray-500 dark:text-gray-400" />
+                                <x-filament::loading-indicator class="h-4 w-4 text-muted-foreground" />
                             </span>
                             <span class="inline-flex w-4 justify-center" x-show="stepState(step) === 'failed'">
-                                <x-filament::icon icon="tabler-circle-x" class="h-4 w-4 text-danger-500" />
+                                <x-filament::icon icon="tabler-circle-x" class="h-4 w-4 text-destructive" />
                             </span>
                             <span class="inline-flex w-4 justify-center" x-show="stepState(step) === 'pending'">
-                                <x-filament::icon icon="tabler-circle" class="h-4 w-4 text-gray-400" />
+                                <x-filament::icon icon="tabler-circle" class="h-4 w-4 text-muted-foreground/60" />
                             </span>
                             <span
                                 x-text="label"
-                                x-bind:class="stepState(step) === 'pending' ? 'text-gray-500 dark:text-gray-400' : ''"
+                                x-bind:class="stepState(step) === 'pending' ? 'text-muted-foreground' : ''"
                             ></span>
                         </li>
                     </template>
                 </ol>
 
                 <details x-bind:open="status?.state === 'rollback_failed'">
-                    <summary class="cursor-pointer text-sm text-gray-500 dark:text-gray-400">{{ trans('admin/update.progress.log') }}</summary>
+                    <summary class="cursor-pointer text-xs text-muted-foreground">{{ trans('admin/update.progress.log') }}</summary>
                     <pre
                         x-ref="log"
-                        class="mt-2 max-h-72 overflow-auto rounded-md bg-gray-950 p-3 text-xs text-gray-200"
+                        class="mt-2 max-h-72 overflow-auto rounded-md border border-border bg-background p-3 font-mono text-xs text-foreground"
                         x-text="(status?.log ?? []).join('\n')"
                     ></pre>
                 </details>

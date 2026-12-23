@@ -7,7 +7,7 @@
         ->count() > 1;
 @endphp
 
-<div class="w-full">
+<div class="w-full min-w-0">
     {{-- Bundled: all cards load in one request, so they can share one daemon request per node. --}}
     @livewire('server-entry', ['server' => $server, 'sharesNode' => $sharesNode, 'lazy.bundle' => true], key($server->id))
 </div>

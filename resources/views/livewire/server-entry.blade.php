@@ -8,58 +8,73 @@
 
     $warningPercent = $serverEntryColumn->getWarningThresholdPercent() ?? 0.7;
     $dangerPercent = $serverEntryColumn->getDangerThresholdPercent() ?? 0.9;
+
+    $condition = $server->condition;
+    $conditionColor = $condition->getColor();
+    $statusTone = match ($conditionColor) {
+        'success' => 'success',
+        'danger' => 'danger',
+        'warning' => 'warning',
+        'primary' => 'primary',
+        'info' => 'info',
+        default => 'muted',
+    };
+    $isOffline = $condition instanceof \App\Enums\ContainerStatus && $condition->isOffline();
 @endphp
 <div wire:poll.15s
      class="relative cursor-pointer"
      x-on:click="{{ $component->redirectUrl() }}"
      x-on:auxclick.prevent="if ($event.button === 1) {{ $component->redirectUrl(true) }}">
 
-    <div class="absolute start-0 inset-y-0 w-1 fi-color fi-color-{{ $server->condition->getColor() }} fi-bg-color-600" style="background-color: var(--bg);"> </div>
-
-    <div class="flex-1 rounded-sm border border-gray-200 bg-white p-2.5 dark:border-white/10 dark:bg-gray-900 sm:p-3">
+    <div class="relative flex-1 overflow-hidden rounded-lg border border-border bg-card p-3 text-card-foreground transition-colors hover:bg-accent/40 sm:p-4">
         @if($backgroundImage)
-            <div style="
+            <div aria-hidden="true" style="
                 position: absolute;
                 inset: 0;
                 background: url('{{ $backgroundImage }}') right no-repeat;
                 background-size: contain;
-                opacity: 0.20;
+                opacity: 0.12;
                 max-width: 680px;
                 max-height: 140px;
+                pointer-events: none;
             "></div>
         @endif
 
-        <div @class([
-            'flex items-center gap-2',
-            'mb-2 sm:mb-5' => !$server->description,
-        ])>
-            <x-filament::icon-button
-                :icon="$server->condition->getIcon()"
-                :color="$server->condition->getColor()"
-                :tooltip="$server->condition->getLabel()"
-                size="lg"
-            />
-            <h2 class="min-w-0 flex-1 truncate text-base font-semibold sm:text-xl sm:font-bold">
-                {{ $server->name }}
-                <span class="dark:text-gray-400">
-                    ({{ $server->formatResource(\App\Enums\ServerResourceType::Uptime) }})
-                </span>
-            </h2>
-            @if ($actiongroup->isVisible())
-                <div class="shrink-0" x-on:click.stop>
-                    {{ $actiongroup }}
-                </div>
-            @endif
-        </div>
-
-        @if ($server->description)
-            <div class="text-left mb-1 ml-2 pl-2 sm:ml-4 sm:pl-4">
-                <p class="text-xs dark:text-gray-400 sm:text-base">{{ Str::limit($server->description, 40, preserveWords: true) }}</p>
+        @if ($actiongroup->isVisible())
+            <div class="absolute end-2 top-2 z-10 shrink-0" x-on:click.stop>
+                {{ $actiongroup }}
             </div>
         @endif
 
-        <div class="flex justify-between text-center items-center gap-4">
-            <div class="w-full max-w-xs">
+        @if ($isOffline)
+            <div class="relative flex flex-col items-center justify-center gap-1.5 px-4 py-4 text-center">
+                <x-filament::icon :icon="$condition->getIcon()" class="h-5 w-5 text-muted-foreground" />
+                <h2 class="max-w-full truncate text-sm font-medium text-foreground">{{ $server->name }}</h2>
+                <p class="text-xs text-muted-foreground">
+                    {{ $condition->getLabel() }}
+                    <span class="text-muted-foreground/70">·</span>
+                    {{ $server->formatResource(\App\Enums\ServerResourceType::Uptime) }}
+                </p>
+            </div>
+        @else
+            <div class="relative flex min-w-0 items-center gap-2 pe-10">
+                <span @class(['status-dot', 'status-dot-' . $statusTone])></span>
+                <div class="min-w-0 flex-1">
+                    <div class="flex min-w-0 items-baseline gap-1.5">
+                        <h2 class="min-w-0 truncate text-sm font-medium text-foreground">{{ $server->name }}</h2>
+                        <span class="shrink-0 text-xs text-muted-foreground">
+                            {{ $server->formatResource(\App\Enums\ServerResourceType::Uptime) }}
+                        </span>
+                    </div>
+                    @if ($server->description)
+                        <p class="mt-0.5 truncate text-xs text-muted-foreground">{{ Str::limit($server->description, 40, preserveWords: true) }}</p>
+                    @endif
+                </div>
+            </div>
+        @endif
+
+        <div class="relative mt-3 grid grid-cols-3 items-center gap-2 sm:gap-3">
+            <div class="min-w-0">
                 @php
                     $cpuCurrent = \App\Enums\ServerResourceType::CPU->getResourceAmount($server);
                     $cpuMax = \App\Enums\ServerResourceType::CPULimit->getResourceAmount($server) === 0 ? (($serverNodeSystemInfo['cpu_count'] ?? 0) * 100) : \App\Enums\ServerResourceType::CPULimit->getResourceAmount($server);
@@ -81,7 +96,7 @@
                 ])
             </div>
 
-            <div class="w-full max-w-xs">
+            <div class="min-w-0">
                 @php
                     $memCurrent = \App\Enums\ServerResourceType::Memory->getResourceAmount($server);
                     $memMax = \App\Enums\ServerResourceType::MemoryLimit->getResourceAmount($server) === 0 ? $serverNodeStatistics['memory_total'] : \App\Enums\ServerResourceType::MemoryLimit->getResourceAmount($server);
@@ -103,7 +118,7 @@
                 ])
             </div>
 
-            <div class="w-full max-w-xs">
+            <div class="min-w-0">
                 @php
                     $diskCurrent = \App\Enums\ServerResourceType::Disk->getResourceAmount($server);
                     $diskMax = \App\Enums\ServerResourceType::DiskLimit->getResourceAmount($server) === 0 ? $serverNodeStatistics['disk_total'] : \App\Enums\ServerResourceType::DiskLimit->getResourceAmount($server);
@@ -124,11 +139,11 @@
                     'getProgressColor' => $getProgressColor,
                 ])
             </div>
+        </div>
 
-            <div class="hidden sm:block">
-                <p class="text-sm dark:text-gray-400">{{ trans('server/dashboard.network') }}</p>
-                <p class="text-md font-semibold">{{ $server->allocation?->display_address ?? trans('server/dashboard.none') }}</p>
-            </div>
+        <div class="relative mt-2 hidden items-center justify-between gap-2 text-xs text-muted-foreground sm:flex">
+            <span>{{ trans('server/dashboard.network') }}</span>
+            <span class="font-mono text-foreground">{{ $server->allocation?->display_address ?? trans('server/dashboard.none') }}</span>
         </div>
     </div>
 </div>

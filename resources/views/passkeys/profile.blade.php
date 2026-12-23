@@ -1,4 +1,4 @@
-<x-filament::section class="{{ $this->isSimple() ? 'mt-4' : 'mt-0 mb-4' }}">
+<x-filament::section class="{{ $this->isSimple() ? 'mt-3' : 'mt-0 mb-3' }}">
     <x-slot name="heading">
         {{ trans('passkeys.passkeys') }}
     </x-slot>

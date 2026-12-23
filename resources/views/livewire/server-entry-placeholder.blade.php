@@ -6,42 +6,35 @@
 <div class="relative cursor-pointer"
      x-on:click="{{ $component->redirectUrl() }}"
      x-on:auxclick.prevent="if ($event.button === 1) {{ $component->redirectUrl(true) }}">
-    <div class="absolute start-0 inset-y-0 w-1 fi-color fi-color-warning fi-bg-color-600" style="background-color: var(--bg);"></div>
 
-    <div class="flex-1 rounded-sm border border-gray-200 bg-white p-2.5 dark:border-white/10 dark:bg-gray-900 sm:p-3">
+    <div class="relative flex-1 overflow-hidden rounded-lg border border-border bg-card p-3 text-card-foreground sm:p-4">
         @if($backgroundImage)
-            <div style="
+            <div aria-hidden="true" style="
                 position: absolute;
                 inset: 0;
                 background: url('{{ $backgroundImage }}') right no-repeat;
                 background-size: contain;
-                opacity: 0.20;
+                opacity: 0.12;
                 max-width: 680px;
                 max-height: 140px;
+                pointer-events: none;
             "></div>
         @endif
 
-        <div @class([
-            'flex items-center gap-2',
-            'mb-5' => !$server->description,
-            ])>
-
-            <x-filament::loading-indicator class="h-6 w-6" />
-            <h2 class="text-base font-semibold sm:text-xl sm:font-bold">
-                {{ $server->name }}
-                <span class="dark:text-gray-400">({{ trans('server/dashboard.loading') }})</span>
-            </h2>
+        <div class="relative flex flex-col items-center justify-center gap-1.5 py-4 text-center">
+            <div class="flex items-center gap-2">
+                <x-filament::loading-indicator class="h-4 w-4 text-muted-foreground" />
+                <span class="status-dot status-dot-warning"></span>
+            </div>
+            <h2 class="max-w-full truncate text-sm font-medium text-foreground">{{ $server->name }}</h2>
+            <p class="text-xs text-muted-foreground">{{ trans('server/dashboard.loading') }}</p>
+            @if ($server->description)
+                <p class="max-w-full truncate text-xs text-muted-foreground">{{ Str::limit($server->description, 40, preserveWords: true) }}</p>
+            @endif
         </div>
 
-        @if ($server->description)
-            <div class="text-left mb-1 ml-2 pl-2 sm:ml-4 sm:pl-4">
-                <p class="text-xs dark:text-gray-400 sm:text-base">{{ Str::limit($server->description, 40, preserveWords: true) }}</p>
-            </div>
-        @endif
-
-
-        <div class="flex justify-between text-center items-center gap-4">
-            <div>
+        <div class="relative mt-3 grid grid-cols-3 items-center gap-2 sm:gap-3">
+            <div class="min-w-0">
                 @php
                     $cpuCurrent = 0;
                     $cpuMax = \App\Enums\ServerResourceType::CPULimit->getResourceAmount($server) ?: 100;
@@ -61,7 +54,7 @@
                 ])
             </div>
 
-            <div>
+            <div class="min-w-0">
                 @php
                     $memCurrent = 0;
                     $memMax = \App\Enums\ServerResourceType::MemoryLimit->getResourceAmount($server);
@@ -80,7 +73,7 @@
                 ])
             </div>
 
-            <div>
+            <div class="min-w-0">
                 @php
                     $diskCurrent = 0;
                     $diskMax = \App\Enums\ServerResourceType::DiskLimit->getResourceAmount($server);
@@ -98,12 +91,11 @@
                     'getProgressColor' => fn () => $serverEntryColumn->getProgressColorForStatus('success'),
                 ])
             </div>
+        </div>
 
-            <div class="hidden sm:block">
-                <p class="text-sm dark:text-gray-400">{{ trans('server/dashboard.network') }}</p>
-                <p class="text-md font-semibold">{{ $server->allocation?->display_address ?? trans('server/dashboard.none') }}</p>
-            </div>
+        <div class="relative mt-2 hidden items-center justify-between gap-2 text-xs text-muted-foreground sm:flex">
+            <span>{{ trans('server/dashboard.network') }}</span>
+            <span class="font-mono text-foreground">{{ $server->allocation?->display_address ?? trans('server/dashboard.none') }}</span>
         </div>
     </div>
 </div>
-

@@ -22,9 +22,9 @@
     <div
         x-show="open && minimized"
         x-cloak
-        class="fixed bottom-4 end-4 z-50 flex items-center gap-2 rounded-md bg-white px-3 py-2 text-xs shadow-lg ring-1 ring-gray-200 dark:bg-gray-900 dark:ring-white/10 sm:gap-3 sm:px-4 sm:py-3 sm:text-sm"
+        class="fixed bottom-4 end-4 z-50 flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-2 text-xs text-card-foreground shadow-lg sm:gap-3 sm:px-4 sm:py-3 sm:text-sm"
     >
-        <span class="text-sm font-medium text-gray-950 dark:text-white">
+        <span class="text-sm font-medium text-foreground">
             <span x-text="finishedCount"></span> / <span x-text="queue.length"></span>
         </span>
         <progress class="w-32" max="100" :value="queue.length ? (finishedCount / queue.length) * 100 : 0"></progress>
@@ -40,21 +40,21 @@
     <div
         x-show="open && !minimized"
         x-cloak
-        class="fixed inset-0 z-50 flex items-center justify-center bg-gray-900/50 p-4 dark:bg-gray-100/20"
+        class="fixed inset-0 z-50 flex items-center justify-center bg-background/80 p-4 backdrop-blur-sm"
     >
         <div
             x-trap.noscroll="open && !minimized"
             role="dialog"
             :aria-modal="open && !minimized ? 'true' : null"
             aria-labelledby="file-upload-heading"
-            class="flex max-h-[50vh] w-full max-w-2xl flex-col overflow-hidden rounded-md bg-white text-sm shadow-lg ring-1 ring-gray-200 dark:bg-gray-900 dark:ring-white/10"
+            class="flex max-h-[50vh] w-full max-w-2xl flex-col overflow-hidden rounded-lg border border-border bg-card text-sm text-card-foreground shadow-xl"
         >
-            <div class="flex items-center justify-between gap-2 border-b border-gray-200 px-3 py-2 dark:border-gray-700 sm:gap-4 sm:px-6 sm:py-4">
-                <h3 id="file-upload-heading" class="text-sm font-semibold text-gray-950 dark:text-white sm:text-lg">
+            <div class="flex items-center justify-between gap-2 border-b border-border px-3 py-2 sm:gap-4 sm:px-4 sm:py-3">
+                <h3 id="file-upload-heading" class="text-sm font-medium text-foreground">
                     {{ trans('server/file.actions.upload.header') }}
                     <span
                         x-show="!confirming"
-                        class="text-gray-600 dark:text-gray-400"
+                        class="text-muted-foreground"
                         aria-live="polite"
                         x-text="@js(trans('server/file.actions.upload.progress')).replace(':done', finishedCount).replace(':total', queue.length)"
                     ></span>
@@ -72,7 +72,7 @@
                         type="button"
                         x-show="busy"
                         @click="cancelAll()"
-                        class="text-xs font-medium text-danger-600 dark:text-danger-400 sm:text-sm"
+                        class="text-xs font-medium text-destructive hover:underline sm:text-sm"
                     >
                         {{ trans('server/file.actions.upload.cancel') }}
                     </button>
@@ -80,7 +80,7 @@
                         type="button"
                         x-show="busy"
                         @click="minimized = true"
-                        class="text-xs font-medium text-gray-600 dark:text-gray-400 sm:text-sm"
+                        class="text-xs font-medium text-muted-foreground hover:text-foreground sm:text-sm"
                     >
                         {{ trans('server/file.actions.upload.minimize') }}
                     </button>
@@ -88,28 +88,28 @@
                         type="button"
                         x-show="!busy"
                         @click="close()"
-                        class="text-xs font-medium text-gray-600 dark:text-gray-400 sm:text-sm"
+                        class="text-xs font-medium text-muted-foreground hover:text-foreground sm:text-sm"
                     >
                         {{ trans('server/file.actions.upload.close') }}
                     </button>
                 </div>
             </div>
 
-            <div x-show="confirming" class="flex flex-col gap-2 px-3 py-3 sm:gap-4 sm:px-6 sm:py-6">
-                <p class="text-sm text-gray-950 dark:text-white"
+            <div x-show="confirming" class="flex flex-col gap-2 px-3 py-3 sm:gap-3 sm:px-4 sm:py-4">
+                <p class="text-sm text-foreground"
                    x-text="@js(trans('server/file.actions.upload.large_batch')).replace(':count', confirming?.files.length ?? 0)"></p>
                 <div class="flex items-center gap-3">
                     <button
                         type="button"
                         @click="confirmLargeBatch()"
-                        class="rounded-md bg-gray-900 px-2.5 py-1.5 text-xs font-medium text-white dark:bg-gray-50 dark:text-gray-900 sm:px-3 sm:py-2 sm:text-sm"
+                        class="rounded-md bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground sm:text-sm"
                     >
                         {{ trans('server/file.actions.upload.upload_anyway') }}
                     </button>
                     <button
                         type="button"
                         @click="close()"
-                        class="text-xs font-medium text-gray-600 dark:text-gray-400 sm:text-sm"
+                        class="text-xs font-medium text-muted-foreground hover:text-foreground sm:text-sm"
                     >
                         {{ trans('server/file.actions.upload.cancel') }}
                     </button>
@@ -117,40 +117,40 @@
             </div>
 
             <div x-show="!confirming" class="flex-1 overflow-y-auto">
-                <table class="w-full divide-y divide-gray-200 dark:divide-white/5">
-                    <tbody class="divide-y divide-gray-200 bg-white dark:divide-white/5 dark:bg-gray-900">
+                <table class="w-full divide-y divide-border">
+                    <tbody class="divide-y divide-border bg-card">
                         <template x-for="entry in queue" :key="entry.id">
-                            <tr class="transition duration-75 hover:bg-gray-50 dark:hover:bg-white/5">
+                            <tr class="transition duration-75 hover:bg-accent/40">
                                 <td class="px-2 py-2 text-xs sm:px-3 sm:py-2.5">
                                     <div class="flex flex-col gap-y-1">
                                         <div
-                                            class="max-w-xs truncate text-xs font-medium leading-5 text-gray-950 dark:text-white sm:text-sm sm:leading-6"
+                                            class="max-w-xs truncate text-xs font-medium leading-5 text-foreground sm:text-sm"
                                             x-text="(entry.path ? entry.path + '/' : '') + entry.name"
                                         ></div>
                                         <div
                                             x-show="entry.status === 'error'"
-                                            class="text-xs text-danger-600 dark:text-danger-400"
+                                            class="text-xs text-destructive"
                                             x-text="entry.error"
                                         ></div>
                                     </div>
                                 </td>
-                                <td class="px-2 py-2 text-xs text-gray-500 dark:text-gray-400 sm:px-3 sm:py-2.5 sm:text-sm" x-text="formatBytes(entry.size)"></td>
+                                <td class="px-2 py-2 text-right text-xs tabular-nums text-muted-foreground sm:px-3 sm:py-2.5 sm:text-sm" x-text="formatBytes(entry.size)"></td>
                                 <td class="px-2 py-2 sm:px-3 sm:py-2.5">
                                     <div x-show="entry.status === 'uploading' || entry.status === 'complete'" class="flex items-center gap-2">
                                         <progress
                                             max="100"
                                             :value="entry.progress"
                                             :aria-label="entry.name"
-                                            class="w-24"
+                                            class="h-1.5 w-24 rounded-full"
                                         ></progress>
-                                        <span class="text-xs font-medium text-gray-700 dark:text-gray-300 sm:text-sm" x-text="`${entry.progress}%`"></span>
+                                        <span class="text-xs font-medium tabular-nums text-foreground sm:text-sm" x-text="`${entry.progress}%`"></span>
                                         <span
                                             x-show="entry.status === 'uploading' && entry.speed > 0"
-                                            class="text-xs text-gray-500 dark:text-gray-400 sm:text-sm"
+                                            class="text-xs text-muted-foreground sm:text-sm"
                                             x-text="formatSpeed(entry.speed)"
                                         ></span>
                                     </div>
-                                    <span x-show="entry.status === 'pending'" class="text-xs text-gray-500 dark:text-gray-400 sm:text-sm">
+                                    <span x-show="entry.status === 'pending'" class="text-xs text-muted-foreground sm:text-sm">
                                         &hellip;
                                     </span>
                                     <button

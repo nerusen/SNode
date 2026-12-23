@@ -7,6 +7,7 @@
 @endphp
 
 <x-filament::callout
+    class="fi-alert-banner"
     :icon="$icon"
     :color="$status"
 >

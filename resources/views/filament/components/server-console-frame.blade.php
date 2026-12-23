@@ -1,4 +1,4 @@
-<div class="console-panel">
+<div class="console-panel fi-console-frame">
     <div class="console-wrapper" wire:ignore>
         <div id="terminal"></div>
         <div class="console-tools">
@@ -26,7 +26,11 @@
             <x-filament::icon icon="tabler-chevrons-right" class="shrink-0" />
             <input
                 id="send-command"
+                class="console-input"
                 type="text"
+                autocomplete="off"
+                spellcheck="false"
+                aria-label="{{ trans('server/console.command') }}"
                 :readonly="{{ $this->canSendCommand() ? 'false' : 'true' }}"
                 title="{{ $this->canSendCommand() ? '' : trans('server/console.command_blocked_title') }}"
                 placeholder="{{ $this->canSendCommand() ? trans('server/console.command') : trans('server/console.command_blocked') }}"
