@@ -242,6 +242,10 @@
         background-color: var(--background);
     }
 
+    /*
+        Topbar gutters mirror the page gutters below, so the top edge and the content edges line
+        up at every breakpoint instead of drifting.
+    */
     .fi-topbar {
         align-items: center;
         padding-inline: 1rem;
@@ -249,6 +253,18 @@
         border-bottom: 1px solid var(--border);
         background-color: var(--background);
         box-shadow: none;
+    }
+
+    @media (min-width: 640px) {
+        .fi-topbar {
+            padding-inline: 1.5rem;
+        }
+    }
+
+    @media (min-width: 1024px) {
+        .fi-topbar {
+            padding-inline: 2rem;
+        }
     }
 
     .fi-topbar-start,
@@ -395,29 +411,59 @@
 
     .fi-main {
         padding-inline: 1rem;
-        padding-block-end: 1.25rem;
+        padding-block: 1.25rem;
     }
 
     @media (min-width: 640px) {
         .fi-main {
             padding-inline: 1.5rem;
+            padding-block: 1.5rem;
         }
     }
 
     @media (min-width: 1024px) {
         .fi-main {
             padding-inline: 2rem;
+            padding-block: 1.75rem;
         }
     }
 
     /* ------------------------------------------------------- page header */
 
+    /*
+        .fi-page-header-main-ctn wraps the header AND the page content (it is a column flex
+        container), so it must stretch full width. Aligning it to flex-end shrinks every page
+        to fit-content and pushes it to the right, leaving the left side empty.
+    */
     .fi-page-header-main-ctn {
-        align-items: flex-end;
-        gap-y: 0.5rem;
-        padding-block: 1rem 0.875rem;
+        align-items: stretch;
+        width: 100%;
+        max-width: 100%;
+        padding-block: 0;
+        row-gap: 1rem;
+    }
+
+    /*
+        Header: stacks on phones, becomes a row (title left, actions right) from 640px up.
+        The border belongs to the header bar only, not to the whole page wrapper.
+    */
+    .fi-header {
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        padding-block: 0 1rem;
         border-bottom: 1px solid var(--border);
-        margin-block-end: 1rem;
+    }
+
+    .fi-header > :first-child {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    @media (min-width: 640px) {
+        .fi-header {
+            align-items: flex-end;
+        }
     }
 
     .fi-header-heading,
@@ -456,8 +502,16 @@
         justify-content: flex-end;
     }
 
+    /* Page body: one column that always fills the shell, with one consistent gap. */
     .fi-page-content {
-        gap-y: var(--density-gap);
+        width: 100%;
+        max-width: 100%;
+        gap: var(--density-gap);
+    }
+
+    /* Filament ships a 2rem column gap here; keep one rhythm with the rest of the page. */
+    .fi-page-main {
+        gap: var(--density-gap);
     }
 
     /* Filament grids ship without gaps, so every composed grid reads as one block. */
@@ -468,6 +522,43 @@
 
     .fi-wi {
         gap: var(--density-gap);
+    }
+
+    /*
+        Every page body and section fills the column it is placed in. Filament ships several of
+        these as inline-level or auto-width blocks, which is what produced narrow, right-hugging
+        cards; these rules make the width consistent across pages.
+    */
+    .fi-page-main,
+    .fi-page-content,
+    .fi-page-content > *,
+    .fi-sc,
+    .fi-sc-component,
+    .fi-sc > .fi-grid,
+    .fi-section-content-ctn,
+    .fi-section-content,
+    .fi-wi-widget,
+    .fi-wi-stats-overview,
+    .fi-tabs,
+    .fi-fo {
+        min-width: 0;
+    }
+
+    .fi-page-main,
+    .fi-page-content,
+    .fi-page-content > .fi-sc,
+    .fi-page-content > .grid,
+    .fi-page-content > .fi-wi {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    /* A form inside a page is a column of sections, never a centred narrow card. */
+    .fi-page-content .fi-fo,
+    .fi-page-content .fi-fo-component-ctn,
+    .fi-page-content form > .fi-sc,
+    .fi-page-content form > .fi-fo {
+        width: 100%;
     }
 
     /* ----------------------------------------------------------- surfaces */
@@ -1513,9 +1604,13 @@
         }
 
         .fi-page-header-main-ctn {
-            align-items: flex-start;
-            padding-block: 0.875rem 0.75rem;
-            margin-block-end: 0.75rem;
+            align-items: stretch;
+            padding-block: 0;
+            row-gap: 0.75rem;
+        }
+
+        .fi-header {
+            padding-block: 0 0.75rem;
         }
 
         .fi-header-heading {
@@ -1594,17 +1689,6 @@
         .fi-dropdown-list-item {
             padding: 0.5rem 0.625rem;
             min-height: 2.5rem;
-        }
-
-        .sn-server-body {
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-        }
-    }
-
-    /* iPad-style widths: two columns of metrics read better than three. */
-    @media (min-width: 640px) and (max-width: 767px) {
-        .sn-server-body {
-            grid-template-columns: repeat(3, minmax(0, 1fr));
         }
     }
 }
