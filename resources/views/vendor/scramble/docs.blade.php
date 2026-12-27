@@ -8,12 +8,48 @@
     <script src="https://unpkg.com/@stoplight/elements@8.3.4/web-components.min.js"></script>
     <link rel="stylesheet" href="https://unpkg.com/@stoplight/elements@8.3.4/styles.min.css">
 
+    <style>
+        /* Mock the panel's zinc + blue tokens inside the Stoplight shadow tree. */
+        :root {
+            --bg: #fafafa;
+            --card: #ffffff;
+            --fg: #18181b;
+            --muted: #52525b;
+            --border: #e4e4e7;
+            --accent: #2563eb;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #18181b;
+                --card: #212124;
+                --fg: #f4f4f5;
+                --muted: #a1a1aa;
+                --border: rgba(255, 255, 255, 0.08);
+                --accent: #60a5fa;
+            }
+        }
+        html, body { height: 100%; margin: 0; background: var(--bg); color: var(--fg); }
+        elements-api {
+            font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+            --color-bg: var(--bg);
+            --color-canvas: var(--card);
+            --color-canvas-tint: var(--card);
+            --color-text: var(--fg);
+            --color-text-secondary: var(--muted);
+            --color-border: var(--border);
+            --color-primary: var(--accent);
+            --color-primary-tint: color-mix(in oklab, var(--accent) 12%, transparent);
+        }
+    </style>
+
     <script>
-        const theme = localStorage.getItem('theme') === 'system'
-        ? (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
-        : localStorage.getItem('theme') ?? 'dark';
+        const savedTheme = localStorage.getItem('theme');
+        const theme = savedTheme === 'system'
+            ? (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+            : savedTheme ?? 'dark';
 
         document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.classList.toggle('dark', theme === 'dark');
 
         const originalFetch = window.fetch;
 
@@ -27,11 +63,7 @@
                 return cookie?.split("=")[1];
             };
 
-            const updateFetchHeaders = (
-                headers,
-                headerKey,
-                headerValue,
-            ) => {
+            const updateFetchHeaders = (headers, headerKey, headerValue) => {
                 if (headers instanceof Headers) {
                     headers.set(headerKey, headerValue);
                 } else if (Array.isArray(headers)) {

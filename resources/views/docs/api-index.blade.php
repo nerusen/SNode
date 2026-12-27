@@ -6,25 +6,32 @@
     <title>API Documentation</title>
     @vite('resources/css/app.css')
 </head>
-<body class="bg-background text-foreground min-h-screen flex items-center justify-center">
-    <div class="w-full max-w-md rounded-lg border border-border bg-card px-4 py-4 text-card-foreground">
-        <h1 class="mb-3 flex items-baseline gap-1.5 text-[22px] leading-tight">
-            <span class="font-sans font-semibold tracking-tight text-foreground">API</span>
-            <span class="font-display italic text-muted-foreground/80">Documentation</span>
-        </h1>
+<body class="flex min-h-screen items-center justify-center bg-background p-4 text-foreground">
+    <main class="w-full max-w-sm overflow-hidden rounded-lg border border-border bg-card text-card-foreground">
+        <header class="border-b border-border px-4 py-3">
+            <h1 class="text-[13px] font-semibold tracking-tight text-foreground">API documentation</h1>
+            <p class="mt-0.5 text-xs text-muted-foreground">
+                You need to be signed in to open either reference.
+            </p>
+        </header>
 
-        <div class="grid gap-2">
-            <a href="/docs/api/application" class="inline-flex h-8 items-center rounded-md border border-border px-3 text-[13px] font-medium hover:bg-accent hover:text-accent-foreground">
-                Application API
+        <div class="flex flex-col divide-y divide-border">
+            <a href="/docs/api/application" class="group flex items-center justify-between gap-3 px-4 py-3 transition-colors hover:bg-accent focus-visible:bg-accent focus-visible:outline-none">
+                <span class="min-w-0">
+                    <span class="block text-[13px] font-medium text-foreground">Application API</span>
+                    <span class="block text-xs text-muted-foreground">Manage servers, users, nodes.</span>
+                </span>
+                <x-filament::icon icon="tabler-arrow-up-right" class="h-4 w-4 shrink-0 text-muted-foreground transition-colors group-hover:text-primary" />
             </a>
-            <a href="/docs/api/client" class="inline-flex h-8 items-center rounded-md border border-border px-3 text-[13px] font-medium hover:bg-accent hover:text-accent-foreground">
-                Client API
+
+            <a href="/docs/api/client" class="group flex items-center justify-between gap-3 px-4 py-3 transition-colors hover:bg-accent focus-visible:bg-accent focus-visible:outline-none">
+                <span class="min-w-0">
+                    <span class="block text-[13px] font-medium text-foreground">Client API</span>
+                    <span class="block text-xs text-muted-foreground">Everything scoped to one server.</span>
+                </span>
+                <x-filament::icon icon="tabler-arrow-up-right" class="h-4 w-4 shrink-0 text-muted-foreground transition-colors group-hover:text-primary" />
             </a>
         </div>
-
-        <p class="mt-3 text-xs text-muted-foreground">
-            You need to be logged in to view the API docs.
-        </p>
-    </div>
+    </main>
 </body>
 </html>

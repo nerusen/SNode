@@ -30,7 +30,7 @@ class ServerMemoryChart extends ChartWidget
                 [
                     'data' => [],
                     'backgroundColor' => [
-                        'rgba(96, 165, 250, 0.3)',
+                        'rgba(96, 165, 250, 0.30)',
                     ],
                     'tension' => '0.3',
                     'fill' => true,
@@ -72,3 +72,4 @@ class ServerMemoryChart extends ChartWidget
         return trans('server/console.labels.memory');
     }
 }
+

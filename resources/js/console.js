@@ -3,11 +3,9 @@ import { FitAddon } from '@xterm/addon-fit';
 import { WebLinksAddon } from '@xterm/addon-web-links';
 import { SearchAddon } from '@xterm/addon-search';
 import { SearchBarAddon } from 'xterm-addon-search-bar';
-import { WebglAddon } from '@xterm/addon-webgl';
 
 window.Xterm = {
     Terminal,
-    WebglAddon,
     FitAddon,
     WebLinksAddon,
     SearchAddon,
@@ -313,7 +311,7 @@ window.ServerStats = {
 
         return {
             datasets: [
-                areaDataset(series.rx, 'rgba(100, 255, 105, 0.5)', 'Inbound'),
+                areaDataset(series.rx, 'rgba(52, 211, 153, 0.35)', 'Inbound'),
                 areaDataset(series.tx, 'rgba(96, 165, 250, 0.3)', 'Outbound'),
             ],
             labels: labelsFor(points),
@@ -326,10 +324,11 @@ window.ServerStats = {
 
         return {
             datasets: [
-                areaDataset(series.read, 'rgba(100, 255, 105, 0.5)', 'Read'),
+                areaDataset(series.read, 'rgba(52, 211, 153, 0.35)', 'Read'),
                 areaDataset(series.write, 'rgba(96, 165, 250, 0.3)', 'Write'),
             ],
             labels: labelsFor(points),
         };
     },
 };
+

@@ -1,4 +1,4 @@
-<form method="POST" action="{{ filament()->getCurrentPanel()->route('theme') }}" class="fi-dropdown-list">
+<form method="POST" action="{{ filament()->getCurrentPanel()->route('theme') }}" class="fi-dropdown-list px-2 py-1.5">
     @csrf
 
     <x-filament::input.wrapper>

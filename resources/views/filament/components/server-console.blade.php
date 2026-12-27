@@ -27,44 +27,44 @@
     <script>
         const consoleThemes = {
             dark: {
-                background: '#111113',
-                foreground: '#efeff1',
+                background: '#131316',
+                foreground: '#e4e4e7',
                 cursor: 'transparent',
-                black: '#000000',
-                red: '#E5484D',
-                green: '#8FBF5A',
-                yellow: '#E6C45A',
-                blue: '#5B8DEF',
-                magenta: '#B58BC7',
-                cyan: '#4CC9E8',
-                white: '#d0d0d0',
-                brightBlack: 'rgba(255, 255, 255, 0.2)',
-                brightRed: '#FF6369',
-                brightGreen: '#B5E08A',
-                brightYellow: '#F5D77A',
-                brightBlue: '#82AAFF',
-                brightMagenta: '#D0A9E0',
-                brightCyan: '#89DDFF',
-                brightWhite: '#ffffff',
-                selectionBackground: '#3a3a40',
+                black: '#18181b',
+                red: '#fb7185',
+                green: '#34d399',
+                yellow: '#fbbf24',
+                blue: '#60a5fa',
+                magenta: '#c084fc',
+                cyan: '#22d3ee',
+                white: '#d4d4d8',
+                brightBlack: '#52525b',
+                brightRed: '#fda4af',
+                brightGreen: '#6ee7b7',
+                brightYellow: '#fcd34d',
+                brightBlue: '#93c5fd',
+                brightMagenta: '#d8b4fe',
+                brightCyan: '#67e8f9',
+                brightWhite: '#fafafa',
+                selectionBackground: '#3f3f46',
                 selectionForeground: '#fafafa'
             },
             light: {
-                background: '#f6f6f7',
+                background: '#fafafa',
                 foreground: '#18181b',
                 cursor: 'transparent',
                 black: '#18181b',
-                red: '#b91c1c',
-                green: '#15803d',
-                yellow: '#8a5a00',
+                red: '#be123c',
+                green: '#047857',
+                yellow: '#a16207',
                 blue: '#1d4ed8',
                 magenta: '#a21caf',
                 cyan: '#0e7490',
                 white: '#3f3f46',
                 brightBlack: '#52525b',
-                brightRed: '#dc2626',
-                brightGreen: '#16a34a',
-                brightYellow: '#a16207',
+                brightRed: '#e11d48',
+                brightGreen: '#059669',
+                brightYellow: '#ca8a04',
                 brightBlue: '#2563eb',
                 brightMagenta: '#c026d3',
                 brightCyan: '#0891b2',
@@ -93,25 +93,27 @@
             theme: theme
         };
 
-        // Small screens keep the user's font choice but drop the default 14px down so lines do not wrap.
+        // Phones get the user's font choice but capped at 10px, because 14px wraps and
+        // only fits a few columns; the DOM renderer makes 10px stay crisp.
         if (window.matchMedia('(max-width: 639px)').matches) {
-            options.fontSize = Math.min(options.fontSize, 11);
-            options.lineHeight = 1.15;
+            options.fontSize = Math.min(options.fontSize, 10);
+            options.lineHeight = 1.1;
         }
 
-        const { Terminal, FitAddon, WebLinksAddon, SearchAddon, SearchBarAddon, WebglAddon } = window.Xterm;
+        const { Terminal, FitAddon, WebLinksAddon, SearchAddon, SearchBarAddon } = window.Xterm;
 
         const terminal = new Terminal(options);
         const fitAddon = new FitAddon();
         const webLinksAddon = new WebLinksAddon();
         const searchAddon = new SearchAddon();
         const searchAddonBar = new SearchBarAddon({ searchAddon });
-        const webglAddon = new WebglAddon();
+        // The DOM renderer is deliberate: the WebGL addon leaves stray black tiles over the
+        // text while scrolling (a known texture-atlas artifact), and a server console gains
+        // nothing from GPU rendering at this size.
         terminal.loadAddon(fitAddon);
         terminal.loadAddon(webLinksAddon);
         terminal.loadAddon(searchAddon);
         terminal.loadAddon(searchAddonBar);
-        terminal.loadAddon(webglAddon);
 
         terminal.open(document.getElementById('terminal'));
 
@@ -133,13 +135,14 @@
         });
 
         window.addEventListener('resize', () => {
-            const fontSize = window.matchMedia('(max-width: 639px)').matches ? Math.min({{ $userFontSize }}, 11) : {{ $userFontSize }};
+            const isMobile = window.matchMedia('(max-width: 639px)').matches;
+            const fontSize = isMobile ? Math.min({{ $userFontSize }}, 10) : {{ $userFontSize }};
 
             if (terminal.options.fontSize !== fontSize) {
                 terminal.options.fontSize = fontSize;
             }
 
-            terminal.options.lineHeight = window.matchMedia('(max-width: 639px)').matches ? 1.15 : 1.2;
+            terminal.options.lineHeight = isMobile ? 1.1 : 1.2;
 
             fitAddon.fit();
         });
@@ -198,7 +201,7 @@
             setTimeout(() => URL.revokeObjectURL(link.href), 1000);
         });
 
-        const TERMINAL_PRELUDE = '\u001b[1m\u001b[33m{{ $terminalPrelude }}@' + @js(\Filament\Facades\Filament::getTenant()->name) + ' ~ \u001b[0m';
+        const TERMINAL_PRELUDE = '\u001b[1m\u001b[34m{{ $terminalPrelude }}@' + @js(\Filament\Facades\Filament::getTenant()->name) + ' ~ \u001b[0m';
 
         const handleConsoleOutput = (line, prelude = false) =>
             terminal.writeln((prelude ? TERMINAL_PRELUDE : '') + line.replace(/(?:\r\n|\r|\n)$/im, '') + '\u001b[0m');
@@ -250,7 +253,7 @@
             const state = window.ServerStats.state();
 
             if (latest) {
-                setStatText('server-network-heading', `- â†“${window.ServerStats.bytesToReadable(latest.rx)} - â†‘${window.ServerStats.bytesToReadable(latest.tx)}`);
+                setStatText('server-network-heading', `- \u2193${window.ServerStats.bytesToReadable(latest.rx)} - \u2191${window.ServerStats.bytesToReadable(latest.tx)}`);
                 setStatText('server-disk-io-heading', latest.read == null
                     ? `- ${window.ServerStats.unknownLabel()}`
                     : `- R ${window.ServerStats.bytesToReadable(latest.read)} - W ${window.ServerStats.bytesToReadable(latest.write)}`);

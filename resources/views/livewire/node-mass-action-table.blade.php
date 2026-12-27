@@ -32,7 +32,7 @@
 
     {{ $this->table }}
 
-    <div class="flex flex-wrap items-center justify-between gap-2">
+    <div class="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3">
         <p class="text-xs text-muted-foreground">{{ $this->summary() }}</p>
 
         <div class="flex items-center gap-2">

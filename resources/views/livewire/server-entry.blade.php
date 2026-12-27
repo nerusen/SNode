@@ -15,7 +15,7 @@
         'success' => 'success',
         'danger' => 'danger',
         'warning' => 'warning',
-        'primary' => 'primary',
+        'primary' => 'info',
         'info' => 'info',
         default => 'muted',
     };
@@ -26,54 +26,45 @@
      x-on:click="{{ $component->redirectUrl() }}"
      x-on:auxclick.prevent="if ($event.button === 1) {{ $component->redirectUrl(true) }}">
 
-    <div class="relative flex-1 overflow-hidden rounded-lg border border-border bg-card p-3 text-card-foreground transition-colors hover:bg-accent/40 sm:p-4">
+    <div class="sn-server">
         @if($backgroundImage)
-            <div aria-hidden="true" style="
-                position: absolute;
-                inset: 0;
-                background: url('{{ $backgroundImage }}') right no-repeat;
-                background-size: contain;
-                opacity: 0.12;
-                max-width: 680px;
-                max-height: 140px;
-                pointer-events: none;
-            "></div>
+            <div class="sn-server-art" aria-hidden="true" style="background-image: url('{{ $backgroundImage }}');"></div>
         @endif
 
         @if ($actiongroup->isVisible())
-            <div class="absolute end-2 top-2 z-10 shrink-0" x-on:click.stop>
+            <div class="sn-server-powers" x-on:click.stop>
                 {{ $actiongroup }}
             </div>
         @endif
 
-        @if ($isOffline)
-            <div class="relative flex flex-col items-center justify-center gap-1.5 px-4 py-4 text-center">
-                <x-filament::icon :icon="$condition->getIcon()" class="h-5 w-5 text-muted-foreground" />
-                <h2 class="max-w-full truncate text-sm font-medium text-foreground">{{ $server->name }}</h2>
-                <p class="text-xs text-muted-foreground">
-                    {{ $condition->getLabel() }}
-                    <span class="text-muted-foreground/70">·</span>
-                    {{ $server->formatResource(\App\Enums\ServerResourceType::Uptime) }}
-                </p>
-            </div>
-        @else
-            <div class="relative flex min-w-0 items-center gap-2 pe-10">
-                <span @class(['status-dot', 'status-dot-' . $statusTone])></span>
+        <div class="sn-server-head">
+            @if ($isOffline)
+                <span class="status-dot status-dot-{{ $statusTone }} mt-1.5" aria-hidden="true"></span>
                 <div class="min-w-0 flex-1">
-                    <div class="flex min-w-0 items-baseline gap-1.5">
-                        <h2 class="min-w-0 truncate text-sm font-medium text-foreground">{{ $server->name }}</h2>
-                        <span class="shrink-0 text-xs text-muted-foreground">
+                    <h2 class="truncate text-[13px] font-semibold leading-5 text-foreground">{{ $server->name }}</h2>
+                    <p class="flex flex-wrap items-center gap-x-1.5 text-[11px] text-muted-foreground">
+                        <span>{{ $condition->getLabel() }}</span>
+                        <span aria-hidden="true">&middot;</span>
+                        <span class="font-mono tabular-nums">{{ $server->formatResource(\App\Enums\ServerResourceType::Uptime) }}</span>
+                    </p>
+                </div>
+            @else
+                <span class="status-dot status-dot-{{ $statusTone }} mt-1.5" aria-hidden="true"></span>
+                <div class="min-w-0 flex-1 pe-12">
+                    <div class="flex min-w-0 items-baseline gap-2">
+                        <h2 class="min-w-0 truncate text-[13px] font-semibold leading-5 text-foreground">{{ $server->name }}</h2>
+                        <span class="shrink-0 font-mono text-[11px] tabular-nums text-muted-foreground">
                             {{ $server->formatResource(\App\Enums\ServerResourceType::Uptime) }}
                         </span>
                     </div>
                     @if ($server->description)
-                        <p class="mt-0.5 truncate text-xs text-muted-foreground">{{ Str::limit($server->description, 40, preserveWords: true) }}</p>
+                        <p class="truncate text-[11px] leading-4 text-muted-foreground">{{ Str::limit($server->description, 48, preserveWords: true) }}</p>
                     @endif
                 </div>
-            </div>
-        @endif
+            @endif
+        </div>
 
-        <div class="relative mt-3 grid grid-cols-3 items-center gap-2 sm:gap-3">
+        <div class="sn-server-body">
             <div class="min-w-0">
                 @php
                     $cpuCurrent = \App\Enums\ServerResourceType::CPU->getResourceAmount($server);
@@ -87,6 +78,7 @@
                 @endphp
 
                 @include('livewire.columns.progress-bar-column', [
+                    'name' => 'CPU',
                     'getState' => $getState,
                     'getMaxValue' => $getMaxValue,
                     'getProgressPercentage' => $getProgressPercentage,
@@ -109,6 +101,7 @@
                 @endphp
 
                 @include('livewire.columns.progress-bar-column', [
+                    'name' => 'Memory',
                     'getState' => $getState,
                     'getMaxValue' => $getMaxValue,
                     'getProgressPercentage' => $getProgressPercentage,
@@ -131,6 +124,7 @@
                 @endphp
 
                 @include('livewire.columns.progress-bar-column', [
+                    'name' => 'Disk',
                     'getState' => $getState,
                     'getMaxValue' => $getMaxValue,
                     'getProgressPercentage' => $getProgressPercentage,
@@ -141,9 +135,9 @@
             </div>
         </div>
 
-        <div class="relative mt-2 hidden items-center justify-between gap-2 text-xs text-muted-foreground sm:flex">
+        <div class="sn-server-foot">
             <span>{{ trans('server/dashboard.network') }}</span>
-            <span class="font-mono text-foreground">{{ $server->allocation?->display_address ?? trans('server/dashboard.none') }}</span>
+            <span class="sn-server-addr">{{ $server->allocation?->display_address ?? trans('server/dashboard.none') }}</span>
         </div>
     </div>
 </div>

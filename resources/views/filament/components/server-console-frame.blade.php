@@ -1,6 +1,22 @@
+@php
+    $tenant = \Filament\Facades\Filament::getTenant();
+    $tone = match ($this->server->condition?->getColor()) {
+        'success' => 'success',
+        'danger' => 'danger',
+        'warning' => 'warning',
+        'info' => 'info',
+        default => 'muted',
+    };
+@endphp
+
 <div class="console-panel fi-console-frame">
-    <div class="console-wrapper" wire:ignore>
-        <div id="terminal"></div>
+    <div class="console-bar">
+        <span class="console-bar-title">
+            <span @class(['status-dot', 'status-dot-' . $tone]) aria-hidden="true"></span>
+            <span>{{ trans('server/console.title') }}</span>
+            <span class="console-bar-target">{{ $tenant?->name }}</span>
+        </span>
+
         <div class="console-tools">
             <x-filament::icon-button
                 id="console-copy"
@@ -21,9 +37,13 @@
         </div>
     </div>
 
+    <div class="console-wrapper" wire:ignore>
+        <div id="terminal"></div>
+    </div>
+
     @if ($this->authorizeSendCommand())
         <div class="console-input-bar">
-            <x-filament::icon icon="tabler-chevrons-right" class="shrink-0" />
+            <x-filament::icon icon="tabler-chevron-right" class="shrink-0" />
             <input
                 id="send-command"
                 class="console-input"

@@ -10,7 +10,8 @@ use Illuminate\Support\HtmlString;
 
 class ServerOverview extends StatsOverviewWidget
 {
-    public const UNKNOWN = '—';
+    /** Placeholder shown until the first stats sample arrives. */
+    public const UNKNOWN = 'n/a';
 
     protected ?string $pollingInterval = null;
 
@@ -55,7 +56,7 @@ class ServerOverview extends StatsOverviewWidget
 
     public function cpuUsage(): HtmlString
     {
-        $limit = $this->server->cpu > 0 ? ' / ' . format_number($this->server->cpu) . ' %' : ' / ∞';
+        $limit = $this->server->cpu > 0 ? ' / ' . format_number($this->server->cpu) . ' %' : " / \u{221E}";
 
         return new HtmlString('<span id="server-stat-cpu" data-limit="' . e($limit) . '">' . self::UNKNOWN . e($limit) . '</span>');
     }
@@ -63,7 +64,7 @@ class ServerOverview extends StatsOverviewWidget
     public function memoryUsage(): HtmlString
     {
         $totalMemory = $this->server->memory * (config('panel.use_binary_prefix') ? 1024 * 1024 : 1000 * 1000);
-        $limit = $this->server->memory > 0 ? ' / ' . convert_bytes_to_readable($totalMemory) : ' / ∞';
+        $limit = $this->server->memory > 0 ? ' / ' . convert_bytes_to_readable($totalMemory) : " / \u{221E}";
 
         return new HtmlString('<span id="server-stat-memory" data-limit="' . e($limit) . '">' . self::UNKNOWN . e($limit) . '</span>');
     }
@@ -71,7 +72,7 @@ class ServerOverview extends StatsOverviewWidget
     public function diskUsage(): HtmlString
     {
         $totalBytes = $this->server->disk * (config('panel.use_binary_prefix') ? 1024 * 1024 : 1000 * 1000);
-        $limit = $this->server->disk > 0 ? ' / ' . convert_bytes_to_readable($totalBytes) : ' / ∞';
+        $limit = $this->server->disk > 0 ? ' / ' . convert_bytes_to_readable($totalBytes) : " / \u{221E}";
 
         return new HtmlString('<span id="server-stat-disk">' . self::UNKNOWN . '</span>' . e($limit));
     }

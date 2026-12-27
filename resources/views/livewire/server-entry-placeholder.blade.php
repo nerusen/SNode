@@ -7,33 +7,28 @@
      x-on:click="{{ $component->redirectUrl() }}"
      x-on:auxclick.prevent="if ($event.button === 1) {{ $component->redirectUrl(true) }}">
 
-    <div class="relative flex-1 overflow-hidden rounded-lg border border-border bg-card p-3 text-card-foreground sm:p-4">
+    <div class="sn-server">
         @if($backgroundImage)
-            <div aria-hidden="true" style="
-                position: absolute;
-                inset: 0;
-                background: url('{{ $backgroundImage }}') right no-repeat;
-                background-size: contain;
-                opacity: 0.12;
-                max-width: 680px;
-                max-height: 140px;
-                pointer-events: none;
-            "></div>
+            <div class="sn-server-art" aria-hidden="true" style="background-image: url('{{ $backgroundImage }}');"></div>
         @endif
 
-        <div class="relative flex flex-col items-center justify-center gap-1.5 py-4 text-center">
-            <div class="flex items-center gap-2">
-                <x-filament::loading-indicator class="h-4 w-4 text-muted-foreground" />
-                <span class="status-dot status-dot-warning"></span>
+        <div class="sn-server-head">
+            <span class="status-dot status-dot-warning mt-1.5" aria-hidden="true"></span>
+            <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-2">
+                    <h2 class="min-w-0 truncate text-[13px] font-semibold leading-5 text-foreground">{{ $server->name }}</h2>
+                    <x-filament::loading-indicator class="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
+                </div>
+                <p class="truncate text-[11px] leading-4 text-muted-foreground">
+                    {{ trans('server/dashboard.loading') }}
+                    @if ($server->description)
+                        <span aria-hidden="true">&middot;</span> {{ Str::limit($server->description, 48, preserveWords: true) }}
+                    @endif
+                </p>
             </div>
-            <h2 class="max-w-full truncate text-sm font-medium text-foreground">{{ $server->name }}</h2>
-            <p class="text-xs text-muted-foreground">{{ trans('server/dashboard.loading') }}</p>
-            @if ($server->description)
-                <p class="max-w-full truncate text-xs text-muted-foreground">{{ Str::limit($server->description, 40, preserveWords: true) }}</p>
-            @endif
         </div>
 
-        <div class="relative mt-3 grid grid-cols-3 items-center gap-2 sm:gap-3">
+        <div class="sn-server-body">
             <div class="min-w-0">
                 @php
                     $cpuCurrent = 0;
@@ -45,6 +40,7 @@
                 @endphp
 
                 @include('livewire.columns.progress-bar-column', [
+                    'name' => 'CPU',
                     'getState' => $getState,
                     'getMaxValue' => $getMaxValue,
                     'getProgressLabel' => $getProgressLabel,
@@ -64,6 +60,7 @@
                 @endphp
 
                 @include('livewire.columns.progress-bar-column', [
+                    'name' => 'Memory',
                     'getState' => $getState,
                     'getMaxValue' => $getMaxValue,
                     'getProgressLabel' => $getProgressLabel,
@@ -83,6 +80,7 @@
                 @endphp
 
                 @include('livewire.columns.progress-bar-column', [
+                    'name' => 'Disk',
                     'getState' => $getState,
                     'getMaxValue' => $getMaxValue,
                     'getProgressLabel' => $getProgressLabel,
@@ -93,9 +91,9 @@
             </div>
         </div>
 
-        <div class="relative mt-2 hidden items-center justify-between gap-2 text-xs text-muted-foreground sm:flex">
+        <div class="sn-server-foot">
             <span>{{ trans('server/dashboard.network') }}</span>
-            <span class="font-mono text-foreground">{{ $server->allocation?->display_address ?? trans('server/dashboard.none') }}</span>
+            <span class="sn-server-addr">{{ $server->allocation?->display_address ?? trans('server/dashboard.none') }}</span>
         </div>
     </div>
 </div>

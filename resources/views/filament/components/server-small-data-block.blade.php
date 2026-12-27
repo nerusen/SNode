@@ -5,12 +5,13 @@
     $valueKey = strtolower(trim(strip_tags((string) $value)));
 
     $icon = match ($labelKey) {
-        'cpu' => 'tabler-cpu',
-        'memory' => 'tabler-server-2',
-        'disk' => 'tabler-database',
+        'cpu', 'cpu usage' => 'tabler-cpu',
+        'memory', 'memory usage' => 'tabler-server-2',
+        'disk', 'disk usage' => 'tabler-database',
         'status' => 'tabler-activity',
-        'address' => 'tabler-network',
+        'address', 'network' => 'tabler-network',
         'name' => 'tabler-server',
+        'uptime' => 'tabler-clock',
         default => 'tabler-chart-dots',
     };
 
@@ -23,19 +24,15 @@
     };
 @endphp
 
-<div class="fi-small-stat-block relative flex w-full min-w-0 flex-col justify-center gap-1.5 overflow-hidden bg-card p-3 text-card-foreground sm:p-4">
-    <div class="flex items-center justify-between gap-2">
-        <span class="flex min-w-0 items-center gap-1.5 text-xs font-medium text-muted-foreground">
-            <x-filament::icon :icon="$icon" class="h-4 w-4 shrink-0" />
-            <span class="truncate">{{ $label }}</span>
-        </span>
+<div class="fi-small-stat-block relative flex w-full min-w-0 flex-col justify-center gap-1 overflow-hidden bg-card px-3.5 py-2.5 text-card-foreground">
+    <span class="flex min-w-0 items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.05em] text-muted-foreground">
+        <x-filament::icon :icon="$icon" class="h-3.5 w-3.5 shrink-0" />
+        <span class="truncate">{{ $label }}</span>
 
         @if ($labelKey === 'status')
-            <span class="inline-flex shrink-0 items-center justify-center rounded-full bg-muted px-1.5 py-0.5" aria-hidden="true">
-                <span @class(['status-dot', 'status-dot-' . $statusTone])></span>
-            </span>
+            <span @class(['status-dot ml-auto', 'status-dot-' . $statusTone]) aria-hidden="true"></span>
         @endif
-    </div>
+    </span>
 
     @if ($isCopyable($value))
         <span class="flex min-w-0 cursor-pointer items-baseline gap-1" x-on:click="
@@ -44,9 +41,9 @@
                 theme: $store.theme,
                 timeout: 2000,
             })">
-            <span class="truncate text-xl font-semibold leading-tight tabular-nums text-foreground">{{ $value }}</span>
+            <span class="truncate font-mono text-[15px] font-medium leading-tight tabular-nums text-foreground">{{ $value }}</span>
         </span>
     @else
-        <span class="truncate text-xl font-semibold leading-tight tabular-nums text-foreground">{{ $value }}</span>
+        <span class="truncate font-mono text-[15px] font-medium leading-tight tabular-nums text-foreground">{{ $value }}</span>
     @endif
 </div>

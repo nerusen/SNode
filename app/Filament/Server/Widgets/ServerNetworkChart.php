@@ -32,7 +32,7 @@ class ServerNetworkChart extends ChartWidget
                     'label' => 'Inbound',
                     'data' => [],
                     'backgroundColor' => [
-                        'rgba(100, 255, 105, 0.5)',
+                        'rgba(52, 211, 153, 0.35)',
                     ],
                     'tension' => '0.3',
                     'fill' => true,
@@ -41,7 +41,7 @@ class ServerNetworkChart extends ChartWidget
                     'label' => 'Outbound',
                     'data' => [],
                     'backgroundColor' => [
-                        'rgba(96, 165, 250, 0.3)',
+                        'rgba(96, 165, 250, 0.30)',
                     ],
                     'tension' => '0.3',
                     'fill' => true,
@@ -91,3 +91,4 @@ class ServerNetworkChart extends ChartWidget
         return new HtmlString(e(trans('server/console.labels.network')) . ' <span id="server-network-heading"></span>');
     }
 }
+

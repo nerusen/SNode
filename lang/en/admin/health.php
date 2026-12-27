@@ -63,5 +63,12 @@ return [
     'checks' => [
         'successful' => 'Successful',
         'failed' => 'Failed :checks',
+        'status' => [
+            'ok' => 'Ok',
+            'warning' => 'Warning',
+            'skipped' => 'Skipped',
+            'failed' => 'Failed',
+            'crashed' => 'Crashed',
+        ],
     ],
 ];

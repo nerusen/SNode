@@ -1,17 +1,19 @@
 <x-filament-panels::layout.simple>
     <div class="fi-simple-page">
         <div class="fi-simple-page-content">
-            <header class="fi-simple-header">
-                <h1 class="fi-simple-header-heading flex items-baseline gap-1.5 text-[22px] leading-tight">
+            <header class="fi-simple-header fi-error-header">
+                <div class="fi-error-row">
                     @if(filled($icon))
-                        <x-filament::icon :icon=$icon :size=\Filament\Support\Enums\IconSize::Large />
+                        <span class="fi-error-icon" aria-hidden="true">
+                            <x-filament::icon :icon=$icon :size=\Filament\Support\Enums\IconSize::Large />
+                        </span>
                     @endif
 
-                    <span class="font-sans font-semibold tracking-tight text-foreground">{{ $code }}</span>
-                    <span class="font-display italic text-muted-foreground/80">{{ $title }}</span>
-                </h1>
+                    <span class="fi-error-code">{{ $code }}</span>
+                    <span class="fi-error-title">{{ $title }}</span>
+                </div>
 
-                <p class="fi-simple-header-subheading">
+                <p class="fi-simple-header-subheading fi-error-subtitle">
                     {{ $subtitle instanceof \Closure ? $subtitle() : $subtitle }}
                 </p>
             </header>

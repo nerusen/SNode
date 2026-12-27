@@ -6,5 +6,7 @@
     :wire:key="$this->getId() . '.forms.' . $this->getFormStatePath()"
     wire:submit="save"
 >
-    {{ $this->form }}
+    <div class="mx-auto flex w-full max-w-4xl flex-col gap-4">
+        {{ $this->form }}
+    </div>
 </x-filament-panels::page>
